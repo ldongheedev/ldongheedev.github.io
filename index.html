@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이동희 · 백엔드 개발자 포트폴리오</title>
+<meta name="description" content="중고모아, FlatMap, TriPlanner — 백엔드 개발자 이동희의 포트폴리오">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Brush+Script&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="home">
+
+<!-- ============ 상단 길안내 ============ -->
+<header class="topbar">
+  <a class="brand" href="index.html" aria-current="page">이동희<span>Backend Developer</span></a>
+  <nav aria-label="프로젝트 길안내">
+    <a href="junggomoa.html" class="nav-mart">중고모아</a>
+    <a href="flatmap.html" class="nav-hill">FlatMap</a>
+    <a href="triplanner.html" class="nav-agency">TriPlanner</a>
+    <a href="stack.html" class="nav-stack">기술 스택</a>
+    <a href="career.html" class="nav-career">경력</a>
+  </nav>
+</header>
+
+
+<!-- ============ 1. 도시 전경 ============ -->
+<section id="city" class="city">
+  <svg class="city-scene scene-water" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <!-- 먹선이 살짝 흔들리는 효과 -->
+      <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+      <!-- 수채 물감 번짐: 가장자리를 불규칙하게 -->
+      <filter id="wash" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="20" xChannelSelector="R" yChannelSelector="B" result="d"/><feGaussianBlur in="d" stdDeviation="0.9"/></filter>
+      <!-- 종이 결 -->
+      <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="2"/><feColorMatrix values="0 0 0 0 0.35  0 0 0 0 0.3  0 0 0 0 0.22  0 0 0 0.09 0"/></filter>
+      <linearGradient id="skywash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9d0dd" stop-opacity=".75"/><stop offset=".7" stop-color="#d9e5e8" stop-opacity=".25"/><stop offset="1" stop-color="#f3eee2" stop-opacity="0"/></linearGradient>
+      <linearGradient id="hillwash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fbf86"/><stop offset="1" stop-color="#c9d9a8"/></linearGradient>
+    </defs>
+    <rect width="1440" height="720" fill="#f3eee2"/>
+    <rect x="-40" y="-20" width="1520" height="380" fill="url(#skywash)" filter="url(#wash)"/>
+    <!-- 해 -->
+    <g id="moon"><circle cx="1000" cy="112" r="36" fill="#f0bf86" opacity=".55" filter="url(#wash)"/><circle cx="1000" cy="112" r="33" fill="none" stroke="#b9805a" stroke-width="1.2" opacity=".6" filter="url(#sketch)"/></g>
+    <!-- 먼 산 -->
+    <path d="M-20,430 C120,380 220,400 330,360 C430,325 520,372 640,350 C760,328 860,300 980,318 C1100,336 1220,290 1460,300 L1460,520 L-20,520 Z" fill="#c8d2cc" opacity=".45" filter="url(#wash)"/>
+    <path d="M-20,430 C120,380 220,400 330,360 C430,325 520,372 640,350 C760,328 860,300 980,318 C1100,336 1220,290 1460,300" fill="none" stroke="#9aa5a3" stroke-width="1.3" filter="url(#sketch)"/>
+    <g id="skyline-far" filter="url(#sketch)"></g>
+    <g id="skyline-near" filter="url(#sketch)"></g>
+    <!-- 언덕 (오르막길이 올라가는 곳) -->
+    <path d="M880,616 C950,610 1000,440 1090,388 C1130,368 1200,366 1460,366 L1460,640 L880,640 Z" fill="url(#hillwash)" opacity=".85" filter="url(#wash)"/>
+    <path d="M880,616 C950,610 1000,440 1090,388 C1130,368 1200,366 1460,366" fill="none" stroke="#5c6e4a" stroke-width="1.6" filter="url(#sketch)"/>
+    <!-- 언덕 위 나무 -->
+    <g filter="url(#wash)" opacity=".85"><circle cx="1180" cy="330" r="26" fill="#8fb173"/><circle cx="1214" cy="340" r="20" fill="#a3c486"/><circle cx="1352" cy="322" r="30" fill="#87ab6c"/><circle cx="1392" cy="336" r="20" fill="#a3c486"/></g>
+    <g fill="none" stroke="#4f5f3f" stroke-width="1.5" filter="url(#sketch)"><path d="M1190,352 v24 M1360,350 v26"/><path d="M1158,334 q-2,-34 30,-30 q30,4 28,34 M1324,326 q0,-38 32,-34 q34,6 30,36"/></g>
+    <g stroke="#6f8a57" stroke-width="1.3" fill="none" stroke-linecap="round" filter="url(#sketch)" opacity=".8">
+      <path d="M1300,412 l5,-15 M1310,414 l-2,-11 M1380,440 l4,-13 M1240,470 l3,-12 M1400,500 l-4,-13 M1330,520 l3,-14 M1420,560 l-3,-12"/>
+    </g>
+    <!-- 땅 -->
+    <rect x="-30" y="616" width="1500" height="120" fill="#d9d1bf" opacity=".7" filter="url(#wash)"/>
+    <!-- 길: 마트를 지나 오르막길과 평지로 갈라진다 -->
+    <path d="M880,640 C960,636 1000,450 1090,392 C1120,374 1150,370 1460,370" fill="none" stroke="#c9bfa9" stroke-width="30" stroke-linecap="round" opacity=".65" filter="url(#wash)"/>
+    <path d="M-20,640 L1460,640" fill="none" stroke="#c9bfa9" stroke-width="30" stroke-linecap="round" opacity=".8" filter="url(#wash)"/>
+    <g fill="none" stroke="#4a4540" stroke-width="1.4" filter="url(#sketch)">
+      <path d="M-20,655 L1460,655"/>
+      <path d="M-20,625 L878,625 C950,621 988,440 1080,380 C1112,360 1146,356 1460,356"/>
+      <path d="M940,625 C980,600 1010,470 1100,404 C1130,386 1156,384 1460,384"/>
+      <path d="M960,625 L1460,625"/>
+    </g>
+    <path d="M880,640 C960,636 1000,450 1090,392 C1120,374 1150,370 1460,370" fill="none" stroke="#6b6359" stroke-width="1.6" stroke-dasharray="14 18" filter="url(#sketch)"/>
+    <path d="M-20,640 L1460,640" fill="none" stroke="#6b6359" stroke-width="1.6" stroke-dasharray="14 18" filter="url(#sketch)"/>
+
+    <!-- 중고모아 마트 -->
+    <a href="junggomoa.html" class="bld" aria-label="중고모아로 들어가기">
+      <g filter="url(#wash)" opacity=".9">
+        <rect x="622" y="432" width="238" height="190" fill="#efe3c8"/>
+        <rect x="620" y="430" width="240" height="34" fill="#7fb08b"/>
+        <path d="M612,466 L868,466 L856,500 L624,500 Z" fill="#a9cdb1"/>
+        <g fill="#6aa47a"><rect x="616" y="466" width="22" height="34"/><rect x="660" y="466" width="22" height="34"/><rect x="704" y="466" width="22" height="34"/><rect x="748" y="466" width="22" height="34"/><rect x="792" y="466" width="22" height="34"/><rect x="836" y="466" width="22" height="34"/></g>
+        <rect x="640" y="518" width="52" height="62" fill="#b8d3db"/><rect x="790" y="518" width="52" height="62" fill="#b8d3db"/>
+        <rect x="648" y="560" width="18" height="12" fill="#f1cc5e"/><rect x="804" y="548" width="22" height="12" fill="#e8a25c"/>
+      </g>
+      <rect id="door-mart" x="709" y="521" width="62" height="100" fill="#3d3833" opacity="0"/>
+      <g fill="none" stroke="#3d3833" stroke-width="1.6" stroke-linejoin="round" filter="url(#sketch)">
+        <path d="M620,430 L860,430 L860,622 L620,622 Z M620,464 L860,464"/>
+        <path d="M610,466 L870,466 L858,500 L622,500 Z M632,466 L630,500 M676,466 L674,500 M720,466 L719,500 M764,466 L764,500 M808,466 L809,500 M852,466 L854,500"/>
+        <path d="M638,516 h56 v66 h-56 Z M788,516 h56 v66 h-56 Z M708,520 h64 v102 M740,520 v102"/>
+      </g>
+      <text x="740" y="455" text-anchor="middle" class="hand" font-size="27" fill="#2f3a2f">중고모아</text>
+          </a>
+    <!-- 오르막 표지판 -->
+    <a href="flatmap.html" class="bld" aria-label="FlatMap 보기">
+      <path d="M930,500 L931,600" stroke="#4a4540" stroke-width="2.4" filter="url(#sketch)"/>
+      <rect x="904" y="460" width="52" height="52" transform="rotate(45 930 486)" fill="#efc65a" opacity=".85" filter="url(#wash)"/>
+      <rect x="904" y="460" width="52" height="52" transform="rotate(45 930 486)" fill="none" stroke="#3d3833" stroke-width="1.8" filter="url(#sketch)"/>
+      <path d="M913,495 L947,474 L947,495 Z" fill="#3d3833" opacity=".85" filter="url(#sketch)"/>
+      <text x="930" y="442" text-anchor="middle" class="tag-label">FlatMap</text>
+    </a>
+    <!-- 평지 끝의 여행사 -->
+    <a href="triplanner.html" class="bld" aria-label="TriPlanner로 들어가기">
+      <g filter="url(#wash)" opacity=".92">
+        <rect x="1102" y="454" width="192" height="168" fill="#e6ebf0"/>
+        <rect x="1100" y="452" width="196" height="40" fill="#8eaedc"/>
+        <rect x="1116" y="506" width="44" height="40" fill="#bcd0ec"/><rect x="1236" y="506" width="44" height="40" fill="#bcd0ec"/>
+        <rect x="1172" y="546" width="52" height="76" fill="#7b8db0"/>
+      </g>
+      <rect id="door-agency" x="1173" y="547" width="50" height="74" fill="#2a3452" opacity="0"/>
+      <g fill="none" stroke="#3d3833" stroke-width="1.6" stroke-linejoin="round" filter="url(#sketch)">
+        <path d="M1100,452 h196 v170 h-196 Z M1100,492 h196 M1116,506 h44 v40 h-44 Z M1236,506 h44 v40 h-44 Z M1172,622 v-76 h52 v76 M1198,546 v76"/>
+        <path d="M1150,392 l52,-12 l14,-16 l7,3 l-7,17 l28,4 l-2,7 l-30,-1 l-15,17 l-7,-1 l7,-17 l-44,4 z"/>
+      </g>
+      <text x="1198" y="480" text-anchor="middle" class="hand" font-size="24" fill="#22305a">TriPlanner</text>
+          </a>
+    <!-- 종이 결 -->
+    <rect width="1440" height="720" filter="url(#grain)" pointer-events="none"/>
+    <g id="phone-pop" opacity="0" pointer-events="none">
+      <path d="M-2,4 L10,-14 L18,-10 Z" fill="#3d3833"/>
+      <g transform="translate(6,-138)">
+        <rect width="82" height="126" rx="11" fill="#3d3833"/>
+        <rect x="5" y="16" width="72" height="96" rx="4" fill="#f3f1e6"/>
+        <circle cx="41" cy="119" r="3" fill="#6b6359"/>
+        <text x="41" y="12" text-anchor="middle" font-size="9" font-weight="700" fill="#f3eee2" font-family="Noto Sans KR,sans-serif">FlatMap</text>
+        <path d="M10,96 C30,94 36,40 70,34" fill="none" stroke="#e07b2a" stroke-width="2.4" stroke-dasharray="4 3"/>
+        <path d="M46,48 l6,-11 l6,11 Z" fill="#f6c343" stroke="#3d3833" stroke-width="1"/><text x="52" y="47" text-anchor="middle" font-size="7" font-weight="900" fill="#3d3833">!</text>
+        <path d="M10,96 H72" stroke="#4f9a62" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="10" cy="96" r="3.4" fill="#c9553d"/>
+        <path d="M54,84 l4,5 l8,-10" fill="none" stroke="#4f9a62" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="41" y="108" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2f6b45" font-family="Noto Sans KR,sans-serif">평지 경로 추천</text>
+      </g>
+    </g>
+    <!-- 걷는 사람: 마트에서 장바구니, 여행사에서 캐리어 -->
+    <g id="walker" transform="translate(-30,640)">
+      <g id="walker-body" stroke="#2f2b27" stroke-width="2" stroke-linecap="round" fill="none">
+        <g id="suitcase" opacity="0">
+          <path d="M-6,-6 L-15,-1"/>
+          <rect x="-27" y="-1" width="13" height="16" rx="2" fill="#c9553d" stroke-width="1.6"/>
+          <path d="M-23,3 v8 M-18,3 v8" stroke="#f3eee2" stroke-width="1.2"/>
+          <circle cx="-24" cy="16.5" r="1.8" fill="#2f2b27" stroke="none"/><circle cx="-17" cy="16.5" r="1.8" fill="#2f2b27" stroke="none"/>
+        </g>
+        <g id="walker-head">
+          <circle cx="0" cy="-30" r="5.5" fill="#f3eee2"/>
+          <path d="M-7,-35 q7,-7 14,0" stroke-width="2.4"/>
+          <circle cx="2.4" cy="-30.5" r=".9" fill="#2f2b27" stroke="none"/>
+        </g>
+        <path d="M0,-24 L0,-10"/>
+        <path id="walker-arm-l" d="M0,-20 L-6,-13"/>
+        <g id="phone" opacity="0"><rect x="6.5" y="-31" width="6" height="10" rx="1.2" fill="#3d3833" stroke="none"/><rect x="7.5" y="-29.8" width="4" height="7" rx=".6" fill="#cfe8d6" stroke="none"/></g>
+        <path d="M0,-20 L6,-15"/>
+        <path class="legs" d="M0,-10 L-5,-1 M0,-10 L5,-1"/>
+        <path d="M-3,-23 q3,4 7,0" stroke="#c9553d" stroke-width="3"/>
+        <g id="basket" opacity="0">
+          <path d="M5,-15 L10,-12"/>
+          <path d="M5,-12 h12 l-2,9 h-8 Z" fill="#8fb27a" stroke-width="1.6"/>
+          <path d="M7,-12 q4,-7 8,0" stroke-width="1.4"/>
+          <circle cx="9" cy="-13" r="1.6" fill="#e8a25c" stroke="none"/><circle cx="13" cy="-13.5" r="1.6" fill="#f1cc5e" stroke="none"/>
+        </g>
+      </g>
+    </g>
+  </svg>
+
+
+  <div class="city-copy">
+    <p class="kicker">백엔드 개발자 · 신구대학교 컴퓨터소프트웨어과</p>
+    <h1><span class="nw">데이터가 흐르는 길을</span><br><span class="nw">설계하는 개발자,</span><br><span class="nw">이동희</span></h1>
+    <p class="lede">흩어진 공공데이터를 모아 믿을 수 있는 API로 만들고, 실패해도 데이터가 망가지지 않는 서버를 만듭니다. 건물이나 위쪽 메뉴를 누르면 각 프로젝트 페이지로 이동합니다.</p>
+    <div class="cta"><a class="btn" href="junggomoa.html">프로젝트 보기</a><a class="btn ghost" href="stack.html">기술 스택 보기</a></div>
+  </div>
+</section>
+
+
+<dialog id="viewer" aria-label="이미지 크게 보기"><button class="close" aria-label="닫기">×</button><img alt=""><p></p></dialog>
+
+
+<div id="doc-peek" aria-hidden="true"><img alt=""><p></p></div>
+<dialog id="doc-dialog" aria-labelledby="doc-title">
+  <div class="doc-wrap">
+    <header><div><small id="doc-kind"></small><h2 id="doc-title"></h2></div><button class="close" type="button" aria-label="닫기">×</button></header>
+    <div class="doc-body"><figure><img id="doc-img" alt=""></figure><div id="doc-text"></div></div>
+  </div>
+</dialog>
+<script src="assets/main.js"></script>
+</body>
+</html>
