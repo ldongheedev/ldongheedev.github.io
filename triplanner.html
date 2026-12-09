@@ -40,7 +40,7 @@
         <div class="pass-route"><div><small>FROM</small><b>자연어 요청</b></div><span class="plane">✈</span><div><small>TO</small><b>검증된 일정</b></div></div>
         <div class="pass-grid">
           <div><small>장소 벡터 DB</small><b>47,703곳</b></div>
-          <div><small>임베딩 메모리</small><b>1,227 → 776MB</b></div>
+          <div><small>후보 검색</small><b>키워드 + 벡터</b></div>
           <div><small>LLM 호출</small><b>일정당 1~3회</b></div>
           <div><small>발표</small><b>학술대회 1건</b></div>
         </div>
@@ -65,7 +65,6 @@
 
     <h3 class="sub-h">여행 일지 — 문제와 해결</h3>
     <div class="log">
-      <article><h4>임베딩 메모리 과다</h4><p>PyTorch 기반 임베딩을 ONNX Runtime으로 전환해 <b>1,227MB → 776MB</b>(약 37% 감소).</p></article>
       <article><h4>벡터 저장소 이원화</h4><p>ChromaDB와 MariaDB로 나뉜 저장소를 MariaDB <code>VECTOR</code> 하나로 이전하고, DB가 꺼져도 TourAPI로 동작하게 했습니다.</p></article>
       <article><h4>배포 환경에서 LLM 실행 불가</h4><p>LLM 클라이언트를 추상화해 설정값(<code>LLM_PROVIDER</code>) 하나로 로컬 Ollama ↔ LiteLLM 게이트웨이(Bedrock) 전환.</p></article>
       <article><h4>DB 엔진 차이</h4><p>RDS가 MariaDB를 지원하지 않아 벡터 열을 <code>varbinary</code>로 바꾼 MySQL 덤프 생성 스크립트를 만들었습니다.</p></article>
