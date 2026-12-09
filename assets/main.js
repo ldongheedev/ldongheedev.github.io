@@ -48,66 +48,77 @@
   }
 
 
-  // 걷는 사람: 마트에서 장바구니 → 갈림길에서 오르막/평지 고민 → 평지로 → 여행사에서 캐리어
+  // 걷는 사람: 마트에서 장바구니 → 갈림길에서 FlatMap 확인 → 돌아가도 완만한 길로 → TriPlanner에서 캐리어
   const walker = document.getElementById('walker');
   if (walker) {
     const $ = id => document.getElementById(id);
     const basket = $('basket'), suit = $('suitcase'), head = $('walker-head'), armL = $('walker-arm-l');
     const legs = walker.querySelector('.legs');
     const doorMart = $('door-mart'), doorAgency = $('door-agency');
-    const phone = $('phone'), pop = $('phone-pop');
-    const Y = 640, SPEED = 95, SIZE = 1.35, FORK = 968;
+    const phone = $('phone'), pop = $('phone-pop'), gentle = $('road-gentle');
+    const BASE = 640, TOP = 384, SPEED = 95, SIZE = 1.35, FORK = 900;
+    const gentleLen = gentle ? gentle.getTotalLength() : 0;
     const plan = [
       { t: 'walk', to: 740 }, { t: 'enter', door: doorMart }, { t: 'wait', ms: 1300, give: basket }, { t: 'exit', door: doorMart },
-      { t: 'walk', to: FORK }, { t: 'think', ms: 3200 },
-      { t: 'walk', to: 1198 }, { t: 'enter', door: doorAgency }, { t: 'wait', ms: 1500, give: suit }, { t: 'exit', door: doorAgency },
-      { t: 'walk', to: 1530 }, { t: 'wait', ms: 1400, reset: true }
+      { t: 'walk', to: FORK }, { t: 'think', ms: 3400 },
+      { t: 'path' }, { t: 'enter', door: doorAgency }, { t: 'wait', ms: 1500, give: suit }, { t: 'exit', door: doorAgency },
+      { t: 'walk', to: 1530, y: TOP }, { t: 'wait', ms: 1400, reset: true }
     ];
-    const pose = { head: 0, lean: 0, arm: 'M0,-20 L-6,-13' };
-    const draw = (x, k, scale = 1, op = 1, lift = 0) => {
-      walker.setAttribute('transform', `translate(${x.toFixed(1)},${(Y - lift).toFixed(1)}) rotate(${pose.lean.toFixed(1)}) scale(${(scale * SIZE).toFixed(3)})`);
+    const pose = { head: 0, arm: 'M0,-20 L-6,-13' };
+    let x = -30, y = BASE, face = 1;
+    const draw = (k, scale = 1, op = 1, lift = 0, lean = 0) => {
+      walker.setAttribute('transform', `translate(${x.toFixed(1)},${(y - lift).toFixed(1)}) rotate(${lean.toFixed(1)}) scale(${(face * scale * SIZE).toFixed(3)},${(scale * SIZE).toFixed(3)})`);
       walker.setAttribute('opacity', op.toFixed(2));
       legs.setAttribute('d', `M0,-10 L${(-5 * k).toFixed(1)},-1 M0,-10 L${(5 * k).toFixed(1)},-1`);
       head.setAttribute('transform', `rotate(${pose.head.toFixed(1)} 0 -26)`);
       armL.setAttribute('d', pose.arm);
     };
-    const neutral = () => { pose.head = 0; pose.lean = 0; pose.arm = 'M0,-20 L-6,-13'; };
+    const neutral = () => { pose.head = 0; pose.arm = 'M0,-20 L-6,-13'; };
     const reset = () => { [basket, suit, phone, pop].forEach(e => e.setAttribute('opacity', 0)); neutral(); };
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      basket.setAttribute('opacity', 1); draw(FORK, 0.6);
-      phone.setAttribute('opacity', 1); pop.setAttribute('transform', `translate(${FORK + 12},${Y - 40})`); pop.setAttribute('opacity', 1); pose.arm = 'M0,-20 L5,-23 L8,-26'; pose.head = 12; draw(FORK, 0.6);
+    const ease = v => v < 0 ? 0 : v > 1 ? 1 : v * v * (3 - 2 * v);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !gentle) {
+      basket.setAttribute('opacity', 1); x = FORK; y = BASE; draw(0.6);
     } else {
-      let step = 0, t0 = performance.now(), x = -30, fromX = x;
+      let step = 0, t0 = performance.now(), fromX = x, fromY = y;
       reset();
       const next = now => {
-        step++; t0 = now; fromX = x; neutral(); [phone, pop].forEach(e => e.setAttribute('opacity', 0));
-        if (step >= plan.length) { step = 0; x = fromX = -30; reset(); }
+        step++; t0 = now; fromX = x; fromY = y; neutral(); face = 1; [phone, pop].forEach(e => e.setAttribute('opacity', 0));
+        if (step >= plan.length) { step = 0; x = fromX = -30; y = fromY = BASE; reset(); }
       };
-      const ease = v => v < 0 ? 0 : v > 1 ? 1 : v * v * (3 - 2 * v);
       const tick = now => {
         const s = plan[step], el = now - t0;
         if (s.t === 'walk') {
-          const dur = Math.abs(s.to - fromX) / SPEED * 1000, p = Math.min(el / dur, 1);
-          x = fromX + (s.to - fromX) * p;
-          draw(x, Math.sin(now / 130));
+          const ty = s.y ?? fromY;
+          const dist = Math.hypot(s.to - fromX, ty - fromY), dur = dist / SPEED * 1000, p = Math.min(el / dur, 1);
+          x = fromX + (s.to - fromX) * p; y = fromY + (ty - fromY) * p; face = s.to >= fromX ? 1 : -1;
+          draw(Math.sin(now / 130));
           if (p >= 1) next(now);
-        } else if (s.t === 'think') {                // 멈춰서 휴대폰 지도만 보고 지나간다
-          pop.setAttribute('transform', `translate(${(x + 12).toFixed(1)},${Y - 40})`);
-          const up = ease(el / 400), down = ease((s.ms - el) / 400), p = Math.min(up, down);
+        } else if (s.t === 'path') {            // 지그재그 완만한 길을 따라 올라간다
+          const dur = gentleLen / (SPEED * 0.8) * 1000, p = Math.min(el / dur, 1), L = gentleLen * p;
+          const pt = gentle.getPointAtLength(L), ahead = gentle.getPointAtLength(Math.min(gentleLen, L + 3));
+          const dx = ahead.x - pt.x, dy = ahead.y - pt.y;
+          if (Math.abs(dx) > 0.2) face = dx >= 0 ? 1 : -1;
+          x = pt.x; y = pt.y + 2;
+          const lean = Math.max(0, Math.min(10, Math.atan2(-dy, Math.abs(dx) + 0.001) * 57.3 * 0.3)) * face;
+          draw(Math.sin(now / 150), 1, 1, 0, lean);
+          if (p >= 1) next(now);
+        } else if (s.t === 'think') {           // 갈림길에서 FlatMap으로 두 길을 비교한다
+          pop.setAttribute('transform', `translate(${(x + 12).toFixed(1)},${(y - 40).toFixed(1)})`);
+          const p = Math.min(ease(el / 400), ease((s.ms - el) / 400));
           pose.arm = p > 0.05 ? 'M0,-20 L5,-23 L8,-26' : 'M0,-20 L-6,-13';
-          pose.head = 12 * p + (p > 0.9 ? 1.5 * Math.sin(el / 300) : 0);
+          pose.head = el < 500 ? -18 * ease(el / 300) : 12 * p + (p > 0.9 ? 1.5 * Math.sin(el / 300) : 0);
           phone.setAttribute('opacity', p.toFixed(2));
-          pop.setAttribute('opacity', Math.max(0, Math.min(1, (el - 350) / 250, (s.ms - 350 - el) / 250)).toFixed(2));
-          draw(x, 0.6, 1, 1, 0);
+          pop.setAttribute('opacity', Math.max(0, Math.min(1, (el - 450) / 250, (s.ms - 350 - el) / 250)).toFixed(2));
+          draw(0.6);
           if (el >= s.ms) next(now);
         } else if (s.t === 'enter' || s.t === 'exit') {
           const p = Math.min(el / 700, 1), q = s.t === 'enter' ? p : 1 - p;
           s.door.setAttribute('opacity', (0.55 * Math.sin(Math.PI * p)).toFixed(2));
-          draw(x, 0.6, 1 - 0.25 * q, 1 - q, 16 * q);
+          draw(0.6, 1 - 0.25 * q, 1 - q, 16 * q);
           if (p >= 1) { s.door.setAttribute('opacity', 0); next(now); }
         } else {
           if (s.give && el < 30) s.give.setAttribute('opacity', 1);
-          draw(x, 0.6, 0.75, 0, 0);
+          draw(0.6, 0.75, 0, 0);
           if (el >= s.ms) next(now);
         }
         requestAnimationFrame(tick);
@@ -115,7 +126,6 @@
       requestAnimationFrame(tick);
     }
   }
-
 
   // 설계 문서: 마우스를 올리면 크게 미리보기, 누르면 설명 창
   const DOCS = {
