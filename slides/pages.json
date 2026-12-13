@@ -1,82 +1,210 @@
-[
- {
-  "src": "slides/p01.jpg",
-  "title": "표지"
- },
- {
-  "src": "slides/p02.jpg",
-  "title": "목차 · 경력"
- },
- {
-  "src": "slides/p03.jpg",
-  "title": "참여 프로젝트 · 기술 보유"
- },
- {
-  "src": "slides/p04.jpg",
-  "title": "01 중고모아"
- },
- {
-  "src": "slides/p05.jpg",
-  "title": "중고모아 · 프로젝트 설명"
- },
- {
-  "src": "slides/p06.jpg",
-  "title": "중고모아 · 상품과 거래 · 유스케이스"
- },
- {
-  "src": "slides/p07.jpg",
-  "title": "중고모아 · 아키텍처 · ERD"
- },
- {
-  "src": "slides/p08.jpg",
-  "title": "중고모아 · 관리자 · 문제 해결"
- },
- {
-  "src": "slides/p09.jpg",
-  "title": "02 FlatMap"
- },
- {
-  "src": "slides/p10.jpg",
-  "title": "FlatMap · 설명 · 유스케이스 · 아키텍처"
- },
- {
-  "src": "slides/p11.jpg",
-  "title": "FlatMap · ERD"
- },
- {
-  "src": "slides/p12.jpg",
-  "title": "FlatMap · 경로 비교 · 급경사지 경고"
- },
- {
-  "src": "slides/p13.jpg",
-  "title": "03 TriPlanner"
- },
- {
-  "src": "slides/p14.jpg",
-  "title": "TriPlanner · 프로젝트 설명"
- },
- {
-  "src": "slides/p15.jpg",
-  "title": "TriPlanner · 기술 스택"
- },
- {
-  "src": "slides/p16.jpg",
-  "title": "TriPlanner · 설계 원칙 · 유스케이스"
- },
- {
-  "src": "slides/p17.jpg",
-  "title": "TriPlanner · 아키텍처 · ERD"
- },
- {
-  "src": "slides/p18.jpg",
-  "title": "TriPlanner · AI 여행 챗봇 (RAG)"
- },
- {
-  "src": "slides/p19.jpg",
-  "title": "TriPlanner · 여행 일정과 동선"
- },
- {
-  "src": "slides/p20.jpg",
-  "title": "TriPlanner · 여행 알림 · 문제 해결"
- }
-]
+{
+ "h": [
+  {
+   "src": "slides/h01.jpg",
+   "title": "표지"
+  },
+  {
+   "src": "slides/h02.jpg",
+   "title": "목차"
+  },
+  {
+   "src": "slides/h03.jpg",
+   "title": "경력"
+  },
+  {
+   "src": "slides/h04.jpg",
+   "title": "참여 프로젝트"
+  },
+  {
+   "src": "slides/h05.jpg",
+   "title": "기술 보유"
+  },
+  {
+   "src": "slides/h06.jpg",
+   "title": "01 중고모아"
+  },
+  {
+   "src": "slides/h07.jpg",
+   "title": "중고모아 · 프로젝트 설명"
+  },
+  {
+   "src": "slides/h08.jpg",
+   "title": "중고모아 · 상품과 거래"
+  },
+  {
+   "src": "slides/h09.jpg",
+   "title": "중고모아 · 유스케이스 다이어그램"
+  },
+  {
+   "src": "slides/h10.jpg",
+   "title": "중고모아 · 시스템 아키텍처"
+  },
+  {
+   "src": "slides/h11.jpg",
+   "title": "중고모아 · DB 설계 (ERD)"
+  },
+  {
+   "src": "slides/h12.jpg",
+   "title": "중고모아 · 관리자 페이지"
+  },
+  {
+   "src": "slides/h13.jpg",
+   "title": "중고모아 · 문제 해결과 개선"
+  },
+  {
+   "src": "slides/h14.jpg",
+   "title": "02 FlatMap"
+  },
+  {
+   "src": "slides/h15.jpg",
+   "title": "FlatMap · 프로젝트 설명"
+  },
+  {
+   "src": "slides/h16.jpg",
+   "title": "FlatMap · 유스케이스 다이어그램"
+  },
+  {
+   "src": "slides/h17.jpg",
+   "title": "FlatMap · 시스템 아키텍처"
+  },
+  {
+   "src": "slides/h18.jpg",
+   "title": "FlatMap · DB 설계 (ERD)"
+  },
+  {
+   "src": "slides/h19.jpg",
+   "title": "FlatMap · 경로 비교와 점수 내역"
+  },
+  {
+   "src": "slides/h20.jpg",
+   "title": "FlatMap · 급경사지 경고와 지도 레이어"
+  },
+  {
+   "src": "slides/h21.jpg",
+   "title": "03 TriPlanner"
+  },
+  {
+   "src": "slides/h22.jpg",
+   "title": "TriPlanner · 프로젝트 설명"
+  },
+  {
+   "src": "slides/h23.jpg",
+   "title": "TriPlanner · 기술 스택"
+  },
+  {
+   "src": "slides/h24.jpg",
+   "title": "TriPlanner · 문제 정의와 설계 원칙"
+  },
+  {
+   "src": "slides/h25.jpg",
+   "title": "TriPlanner · 유스케이스 다이어그램"
+  },
+  {
+   "src": "slides/h26.jpg",
+   "title": "TriPlanner · 시스템 아키텍처"
+  },
+  {
+   "src": "slides/h27.jpg",
+   "title": "TriPlanner · DB 설계 (ERD)"
+  },
+  {
+   "src": "slides/h28.jpg",
+   "title": "TriPlanner · AI 여행 챗봇 (RAG)"
+  },
+  {
+   "src": "slides/h29.jpg",
+   "title": "TriPlanner · 여행 일정과 동선"
+  },
+  {
+   "src": "slides/h30.jpg",
+   "title": "TriPlanner · 실시간 여행 알림"
+  },
+  {
+   "src": "slides/h31.jpg",
+   "title": "TriPlanner · 문제 해결과 개선"
+  }
+ ],
+ "v": [
+  {
+   "src": "slides/p01.jpg",
+   "title": "표지"
+  },
+  {
+   "src": "slides/p02.jpg",
+   "title": "목차 · 경력"
+  },
+  {
+   "src": "slides/p03.jpg",
+   "title": "참여 프로젝트 · 기술 보유"
+  },
+  {
+   "src": "slides/p04.jpg",
+   "title": "01 중고모아"
+  },
+  {
+   "src": "slides/p05.jpg",
+   "title": "중고모아 · 프로젝트 설명"
+  },
+  {
+   "src": "slides/p06.jpg",
+   "title": "중고모아 · 상품과 거래 · 유스케이스"
+  },
+  {
+   "src": "slides/p07.jpg",
+   "title": "중고모아 · 아키텍처 · ERD"
+  },
+  {
+   "src": "slides/p08.jpg",
+   "title": "중고모아 · 관리자 · 문제 해결"
+  },
+  {
+   "src": "slides/p09.jpg",
+   "title": "02 FlatMap"
+  },
+  {
+   "src": "slides/p10.jpg",
+   "title": "FlatMap · 설명 · 유스케이스 · 아키텍처"
+  },
+  {
+   "src": "slides/p11.jpg",
+   "title": "FlatMap · ERD"
+  },
+  {
+   "src": "slides/p12.jpg",
+   "title": "FlatMap · 경로 비교 · 급경사지 경고"
+  },
+  {
+   "src": "slides/p13.jpg",
+   "title": "03 TriPlanner"
+  },
+  {
+   "src": "slides/p14.jpg",
+   "title": "TriPlanner · 프로젝트 설명"
+  },
+  {
+   "src": "slides/p15.jpg",
+   "title": "TriPlanner · 기술 스택"
+  },
+  {
+   "src": "slides/p16.jpg",
+   "title": "TriPlanner · 설계 원칙 · 유스케이스"
+  },
+  {
+   "src": "slides/p17.jpg",
+   "title": "TriPlanner · 아키텍처 · ERD"
+  },
+  {
+   "src": "slides/p18.jpg",
+   "title": "TriPlanner · AI 여행 챗봇 (RAG)"
+  },
+  {
+   "src": "slides/p19.jpg",
+   "title": "TriPlanner · 여행 일정과 동선"
+  },
+  {
+   "src": "slides/p20.jpg",
+   "title": "TriPlanner · 여행 알림 · 문제 해결"
+  }
+ ]
+}

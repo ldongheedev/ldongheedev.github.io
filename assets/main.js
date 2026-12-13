@@ -295,7 +295,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 }
 
 // 폰에서는 슬라이드로 넘겨 보는 버튼을 띄운다
-if (matchMedia('(max-width: 820px), (hover: none)').matches && !document.getElementById('slide-fab')) {
+if (matchMedia('(max-width: 820px), (hover: none)').matches && !document.querySelector('.slide-pick') && !document.getElementById('slide-fab')) {
   const a = document.createElement('a');
   a.id = 'slide-fab'; a.href = 'slides.html'; a.textContent = '슬라이드로 보기';
   document.body.appendChild(a);
