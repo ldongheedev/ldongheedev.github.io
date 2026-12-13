@@ -223,9 +223,17 @@
     const img = document.getElementById('doc-img');
     const fig = document.querySelector(`figure[data-doc="${key}"] img`);
     img.src = fig.getAttribute('src'); img.alt = d.kind;
+    let full = document.getElementById('doc-full');
+    if (!full) {
+      full = document.createElement('a'); full.id = 'doc-full'; full.target = '_blank'; full.rel = 'noopener';
+      full.textContent = fine ? '원본 크기로 보기 ↗' : '크게 보기 ↗ (확대 가능)';
+      img.closest('figure').appendChild(full);
+    }
+    full.href = img.src;
     document.getElementById('doc-text').innerHTML = d.html;
     dd.showModal ? dd.showModal() : dd.setAttribute('open', '');
   };
+  if (!fine) document.querySelectorAll('.blueprint-title small').forEach(s => { s.textContent = '누르면 크게 · 설명'; });
   document.querySelectorAll('figure.doc').forEach(f => {
     const key = f.dataset.doc;
     if (fine && peek) {
@@ -280,3 +288,15 @@
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   }
 })();
+
+// 홈 화면에 추가하면 앱처럼 열리도록 서비스 워커 등록
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+
+// 폰에서는 슬라이드로 넘겨 보는 버튼을 띄운다
+if (matchMedia('(max-width: 820px), (hover: none)').matches && !document.getElementById('slide-fab')) {
+  const a = document.createElement('a');
+  a.id = 'slide-fab'; a.href = 'slides.html'; a.textContent = '슬라이드로 보기';
+  document.body.appendChild(a);
+}
