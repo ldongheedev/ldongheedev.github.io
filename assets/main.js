@@ -130,86 +130,86 @@
   // 설계 문서: 마우스를 올리면 크게 미리보기, 누르면 설명 창
   const DOCS = {
     'jsp-uc': { kind: '중고모아 · 유스케이스 다이어그램', title: '누가 무엇을 할 수 있는가', html: `
-      <p>UML 2.5 표기로 시스템 경계 안에 기능(유스케이스)을, 바깥에 사용자(액터)와 외부 시스템을 두었습니다. 회원은 비회원의 기능을 모두 쓸 수 있으므로 <b>일반화(속이 빈 삼각형)</b>로 연결했습니다.</p>
+      <p>왼쪽의 <b>사용자</b>(모든 역할)에서 비회원·회원·관리자가 갈라지고, 역할마다 색이 다른 기능을 씁니다. 남색은 누구나 쓰는 공통 기능, 점선 타원은 시스템 안에서 따라 실행되는 기능입니다.</p>
       <ul>
-        <li><b>비회원</b>: 회원가입, 로그인, 상품 검색·조회, 공지·FAQ 조회</li>
-        <li><b>회원</b>: 상품 등록·관리, 찜하기, 거래 요청·진행, 알림 확인, 1:1 문의, 회원정보 관리·탈퇴</li>
-        <li><b>관리자</b>: 회원 관리(경고·정지), 상품 관리, 공지·FAQ 관리, 1:1 문의 답변, 통계 조회</li>
-        <li><b>«include»</b>(항상 함께 실행): 회원가입 → 주소 검색, 상품 등록 → 이미지 업로드, 거래 요청·문의 답변·회원 관리 → 알림 생성</li>
-        <li><b>«extend»</b>(선택적으로 확장): 소셜 로그인 → 로그인, 거래 장소 지도 보기 → 상품 조회</li>
+        <li><b>비회원</b>: 회원가입, 로그인 · <b>공통</b>: 상품 검색·조회, 공지·FAQ 조회</li>
+        <li><b>회원</b>: 상품 등록·관리, 찜하기, 거래 요청·진행, 알림 확인, 1:1 문의, 회원 정보 관리·탈퇴</li>
+        <li><b>관리자</b>: 회원 경고·정지, 상품 관리·통계 조회, 공지·FAQ·문의 답변</li>
+        <li><b>«include»</b>(항상 함께): 회원가입 → 주소 검색, 상품 등록 → 이미지 업로드, 거래 요청 → 알림 생성</li>
+        <li><b>«extend»</b>(조건이 맞을 때만): 소셜 로그인 → 로그인, 거래 장소 지도 보기 → 상품 조회</li>
         <li>외부 시스템: 다음 우편번호, 네이버·카카오 로그인, 카카오 지도 API</li>
       </ul>` },
-    'jsp-arch': { kind: '중고모아 · 소프트웨어 아키텍처', title: '프레임워크 없이 세운 MVC Model 2', html: `
-      <p>Tomcat 11 위에서 요청이 <b>Controller → Model → DB</b>로 흐르고, 결과는 JSP View로 forward되어 HTML로 응답됩니다.</p>
+    'jsp-arch': { kind: '중고모아 · 시스템 아키텍처', title: '프레임워크 없이 세운 MVC Model 2', html: `
+      <p>요청이 위에서 아래로 <b>사용자 → 요청·권한 → 애플리케이션 → 데이터</b> 층을 지나며 처리됩니다.</p>
       <ul>
-        <li><b>Controller</b>: @WebServlet 4개(/member · /product · /trade · /customer)와 폼 처리용 *_action.jsp</li>
-        <li><b>Model</b>: DAO 5개(Member · Product · Trade · Customer · Notification)와 DTO 6종. 거래 요청·완료는 TradeDAO에서 트랜잭션으로 묶습니다.</li>
-        <li><b>Util</b>: DBManager가 JDBC(MariaDB Connector/J) 연결을, FileUtil이 multipart 이미지 업로드를 맡습니다.</li>
-        <li><b>View</b>: JSP 51개, 공통 header·footer를 include</li>
-        <li><b>외부 연동</b>: 네이버 로그인은 서버(naver_callback.jsp)에서 토큰·프로필을 요청하고, 카카오 지도·다음 우편번호·카카오 로그인은 브라우저 SDK로 호출합니다.</li>
+        <li><b>요청·권한</b>: Tomcat 11, HttpSession 로그인, 로그인 시 정지 계정 차단, isAdmin 세션으로 관리자 화면 보호</li>
+        <li><b>처리 구조</b>: @WebServlet 컨트롤러 4개 → DAO(JDBC) → JSP 51개로 forward</li>
+        <li><b>공통 부품</b>: 트랜잭션(commit·rollback), DBManager(JDBC 연결), FileUtil(이미지 업로드), 공통 header·footer</li>
+        <li><b>거래 처리</b>: 거래 요청 → 알림 → 수락 → 판매 완료 표시까지 여러 테이블을 바꾸므로 한 트랜잭션으로 묶고, 실패하면 rollback합니다.</li>
+        <li><b>데이터·외부</b>: MariaDB 11.8(테이블 10개·외래키 9개), 업로드 폴더, 카카오 지도·로그인, 네이버 로그인, 다음 우편번호</li>
       </ul>` },
-    'jsp-erd': { kind: '중고모아 · ERD', title: '회원을 중심으로 얽힌 거래 데이터', html: `
-      <p>IE(까마귀발) 표기입니다. 막대(‖)는 정확히 1, 원과 까마귀발(○&lt;)은 0개 이상을 뜻하고, 대리키를 쓰는 비식별 관계라 점선으로 그렸습니다. 테이블 10개, 외래키 9개입니다.</p>
+    'jsp-erd': { kind: '중고모아 · ERD (전체 테이블)', title: '회원을 중심으로 얽힌 거래 데이터', html: `
+      <p>테이블 10개를 한 장에 담았습니다. IE(까마귀발) 표기로, 막대(‖)는 정확히 1, 원과 까마귀발(○&lt;)은 0개 이상, 점선은 비식별 관계입니다.</p>
       <ul>
         <li><b>member</b>가 상품(판매), 거래 요청(구매자·판매자 두 관계), 찜, 알림의 부모입니다.</li>
-        <li><b>traderequest</b>는 UNIQUE(product_id, buyer_id)로 같은 상품에 중복 요청을 막습니다.</li>
-        <li><b>wishlist</b>는 UNIQUE(user_id, product_id)로 중복 찜을 막고, 회원·상품이 지워지면 함께 지워집니다(ON DELETE CASCADE).</li>
         <li><b>product</b>는 category에 속하고, 상세 이미지는 productimage로 분리했습니다.</li>
-        <li>inquiry.user_id와 notice.writer_id는 회원 ID를 저장하지만 FK 제약은 없습니다.</li>
+        <li><b>traderequest</b>는 UNIQUE(product_id, buyer_id)로 같은 상품 중복 요청을, <b>wishlist</b>는 UNIQUE(user_id, product_id)로 중복 찜을 막습니다.</li>
+        <li>상품을 지울 때는 찜·거래요청·이미지를 먼저 지우는 순서를 트랜잭션으로 묶었습니다.</li>
+        <li>고객센터 테이블(inquiry·notice·faq)은 회원 ID만 저장하고 FK 제약은 없습니다.</li>
       </ul>` },
     'fm-uc': { kind: 'FlatMap · 유스케이스 다이어그램', title: '경로를 고르고, 위험을 확인하고, 데이터를 채운다', html: `
-      <p>사용자가 경로를 비교하는 흐름과, 관리자가 공공데이터로 지도를 채우는 흐름을 한 그림에 담았습니다.</p>
+      <p>누구나 쓰는 경로 기능(남색)과, 회원·관리자만 쓰는 기능을 색으로 나눴습니다.</p>
       <ul>
-        <li><b>사용자</b>: 출발지·목적지 검색, 후보 경로 비교, 지도 레이어 조회, 긴급 신고</li>
-        <li><b>회원</b>(사용자의 일반화): 카카오 로그인, 즐겨찾기 관리</li>
-        <li><b>관리자</b>: 공공데이터 수집, 밀도·경사 격자 재계산</li>
+        <li><b>공통</b>: 출발지·목적지 검색, 후보 경로 비교, 지도 레이어 조회, 긴급 신고</li>
+        <li><b>비회원</b>: 카카오 로그인(«include» 카카오 OAuth 인증) · <b>회원</b>: 즐겨찾기 관리</li>
+        <li><b>관리자</b>: 공공데이터 수집(«include» 차단 감지·호출 간격), 밀도·경사 격자 재계산</li>
         <li><b>«include»</b>: 후보 경로 비교 → 보행자 경로 조회(T Map) · 경로 점수 계산(A·B·C), 점수 계산 → 날씨 보정 조회(기상청)</li>
-        <li><b>«extend»</b>: 급경사지 경고 확인 → 후보 경로 비교, 우회 경로 요청 → 급경사지 경고 확인</li>
+        <li><b>«extend»</b>: 경로 근처에 급경사지가 있으면 급경사지 경고·우회가 후보 경로 비교를 확장합니다.</li>
       </ul>` },
-    'fm-arch': { kind: 'FlatMap · 소프트웨어 아키텍처', title: '공간 데이터를 다루는 Spring Boot 백엔드', html: `
-      <p>C4 컨테이너 수준으로 그렸습니다. 백엔드 안은 계층으로 나누고, 화살표는 호출 방향을 뜻합니다.</p>
+    'fm-arch': { kind: 'FlatMap · 시스템 아키텍처', title: '공간 데이터를 다루는 Spring Boot 백엔드', html: `
+      <p>요청이 위에서 아래로 내려가며 처리되고, 오른쪽 칸은 경로 점수를 매기는 순서입니다.</p>
       <ul>
-        <li><b>backend</b>(Spring Boot 3.2, Java 17): JWT 쿠키·관리자 API 키 필터 → Controller → 경로 점수·우회 / 밀도 격자·경사·수집 서비스 → JdbcTemplate(PostGIS)·JPA</li>
-        <li><b>External Client · HostGuard</b>: 외부 API가 IP를 차단하면 감지해 60분간 호출을 멈추고, 수집이 실패하면 DB를 바꾸지 않습니다.</li>
-        <li><b>로컬 파일</b>: Copernicus 30m DEM과 급경사지·보안등 CSV를 읽어 격자와 표본을 적재합니다.</li>
-        <li><b>DB</b>: PostgreSQL + PostGIS, 스키마는 Flyway V1~V5로 관리합니다.</li>
-        <li><b>배포 준비</b>: docker-compose.prod(PostGIS + backend + Nginx)와 GitHub Actions CI</li>
+        <li><b>보안·연결</b>: Nginx 프록시, 카카오 OAuth, JWT 쿠키 인증, 수집·재계산 API는 Admin API Key로 보호, 운영 프로필에 개발용 기본값이 남아 있으면 기동 거부</li>
+        <li><b>처리 구조</b>: Controller → Service → JdbcTemplate(PostGIS)·JPA. 공간 계산은 DB에서 합니다.</li>
+        <li><b>HostGuard</b>: 외부 API가 IP를 차단하면 감지해 60분간 멈추고, 실패하면 DB를 바꾸지 않습니다. <b>CSV 적재</b>는 전체 검증 후 한 번에 교체합니다.</li>
+        <li><b>점수 순서</b>: T Map 후보 4종 → A 야간 시설 밀도 → B 경사 구간 비율 → C 날씨 보정 → 이동 기준·보행 유형 가중치 → 급경사지 경고·정렬</li>
+        <li><b>테스트</b>: 백엔드 469개(실제 PostGIS 통합 테스트 포함), 프론트 105개</li>
       </ul>` },
-    'fm-erd': { kind: 'FlatMap · ERD', title: 'FK 대신 공간 연산으로 결합하는 스키마', html: `
-      <p>시설·레이어 테이블은 외래키 없이 <b>PostGIS ST_DWithin(미터 단위)</b>으로 경로선과 결합합니다. 외래키는 users–favorites 하나입니다.</p>
+    'fm-erd': { kind: 'FlatMap · ERD (전체 테이블)', title: 'FK 대신 공간 연산으로 결합하는 스키마', html: `
+      <p>테이블 11개를 한 장에 담았습니다. 시설·레이어 테이블은 외래키 없이 <b>PostGIS ST_DWithin(미터 단위)</b>으로 경로선과 결합하고, 외래키는 users–favorites 하나입니다.</p>
       <ul>
-        <li><b>safety_facility</b>: CCTV·보안등·경찰시설을 한 테이블로 통합했습니다. UNIQUE(facility_type, location)로 같은 시설의 중복 적재를 막습니다.</li>
+        <li><b>safety_facility</b>: CCTV·보안등·경찰시설을 한 테이블로 통합, UNIQUE(facility_type, location)로 중복 적재 방지</li>
         <li><b>facility_density_grid</b>: 시설을 300m 격자로 집계(종류별 개수·밀도 점수)</li>
-        <li><b>walk_slope_cell</b>: (cell_i, cell_j) 복합키, DEM 경사를 미리 계산해 둔 약 30m 격자</li>
-        <li><b>steep_slope_areas</b>: geom이 원본이고 위경도는 GENERATED 열로 파생합니다. 경사 단위는 각도(°)입니다.</li>
-        <li><b>생활안전 레이어 5종</b>: 위경도에서 geom을 자동 생성하고, GIST 공간 인덱스를 둡니다.</li>
+        <li><b>walk_slope_cell</b>: (cell_i, cell_j) 복합키, DEM 경사를 미리 계산한 약 30m 격자</li>
+        <li><b>steep_slope_areas</b>: geom이 원본이고 위경도는 자동 계산(GENERATED) 열입니다.</li>
+        <li><b>생활안전 레이어 5종</b>: 사고다발지·보호구역·복지시설·그늘막·경로당</li>
       </ul>` },
     'tp-uc': { kind: 'TriPlanner · 유스케이스 다이어그램', title: '여행 준비의 처음부터 출발까지', html: `
-      <p>비회원 → 회원 → 관리자로 이어지는 일반화와, 공공 API·LLM 같은 보조 액터(«system»)를 오른쪽에 두었습니다.</p>
+      <p>역할마다 쓸 수 있는 기능의 색이 다르고, 남색은 누구나 쓰는 공통 기능입니다(발표 자료와 같은 그림).</p>
       <ul>
-        <li><b>비회원</b>: 회원가입, 로그인(«extend» 네이버 로그인), 축제 달력·공유 일정 조회</li>
-        <li><b>회원</b>: 여행 일정 관리(«include» 장소 검색), 동선·길찾기 조회, 체크리스트, 프로필 관리·탈퇴, 여행 위험 알림 확인</li>
-        <li><b>AI 챗봇 일정 생성</b>: «include» 공공데이터 후보 검색, 생성 결과는 «extend» 챗봇 일정 저장으로 내 여행이 됩니다.</li>
-        <li><b>관리자</b>: 회원 관리·탈퇴 복구</li>
-        <li>외부 시스템: 네이버 API, SK Tmap, 한국관광공사 TourAPI, LLM(Ollama·Bedrock), 기상청·에어코리아</li>
+        <li><b>비회원</b>: 회원가입(«include» 약관·개인정보 동의), 로그인(«extend» 네이버 로그인)</li>
+        <li><b>회원</b>: 여행 일정 관리(«include» 장소 검색), AI 챗봇 일정 생성, 준비물 체크리스트, 실시간 여행 알림, 회원 정보 관리·탈퇴(«extend» 탈퇴 메일 인증), 문의 작성</li>
+        <li><b>AI 챗봇 일정 생성</b>: «include» 후보 장소 검색 · LLM 일정 작성 · 날씨·특보·뉴스 확인</li>
+        <li><b>공통</b>: 축제 달력·공유 일정·공지 조회 · <b>관리자</b>: 회원 경고·강제 탈퇴, 문의 답변, 공지·FAQ·약관 관리</li>
+        <li>외부 시스템: 네이버 API, Amazon Bedrock, 공공데이터·뉴스 API, 메일 서버</li>
       </ul>` },
-    'tp-arch': { kind: 'TriPlanner · 소프트웨어 아키텍처', title: 'Spring Boot와 RAG 서버를 나눈 구조', html: `
-      <p>AWS EC2 한 대에서 Docker Compose로 web · backend · rag 컨테이너를 운영하고, DB는 RDS를 씁니다.</p>
+    'tp-arch': { kind: 'TriPlanner · 시스템 아키텍처', title: 'Spring Boot와 RAG 서버를 나눈 구조', html: `
+      <p>요청이 위에서 아래로 내려가며 처리되고, 백엔드는 AI 서버를 불러 일정을 만듭니다. AWS EC2에서 Docker Compose로 web · backend · rag 컨테이너 3개를 운영합니다.</p>
       <ul>
-        <li><b>web</b>: Nginx가 React 빌드 파일을 서비스하고 /api를 백엔드로 넘깁니다.</li>
-        <li><b>backend</b>(Spring Boot 4.1, Java 25): Security(JWT) → Controller → Service → Repository(JPA), 외부 API 클라이언트와 TTL 캐시</li>
-        <li><b>rag</b>(FastAPI): 챗봇 API·진행 상황 → 규칙 파서·대화 상태 → 키워드+벡터 하이브리드 검색 → 일정 생성·동선 최적화 → LLM 클라이언트</li>
-        <li>프론트는 RAG 서버를 직접 부르지 않고 <b>백엔드를 거쳐</b> 호출합니다(인증·로깅 일원화).</li>
-        <li><b>DB</b>: RDS MySQL(로컬 MariaDB 11.8), tour_place에 장소 벡터 384차원을 저장합니다.</li>
+        <li><b>보안·연결</b>: Nginx(/api 중계), Spring Security, JWT, 네이버 OAuth, /api/admin은 ADMIN만</li>
+        <li><b>애플리케이션</b>: Controller 16개 → Service → Repository(JPA), 기능별 패키지와 공통 부품(AI 챗봇 중계·응답 캐시·외부 API·예외 처리)</li>
+        <li><b>AI 서버(FastAPI)</b>: 조건 파악 → 날씨·관광지·소식 수집 → 벡터 검색 후보 선정 → LLM 일정 작성 → 영업시간·휴무일 확인 → 검증·조립</li>
+        <li><b>자동 작업</b>: 매시 정각 14일 지난 탈퇴 회원 파기, 1분마다 만료된 인증번호 삭제</li>
+        <li><b>데이터·외부</b>: Amazon RDS(MySQL, 장소 벡터 포함), Bedrock Claude Haiku, 공공데이터·TMAP·연합뉴스, 네이버 API·메일</li>
       </ul>` },
-    'tp-erd': { kind: 'TriPlanner · ERD', title: '여행 → 일차 → 일정 항목의 식별 관계', html: `
-      <p>IE 표기입니다. 부모의 기본키를 물려받는 <b>식별 관계는 실선</b>, 그렇지 않은 관계는 점선입니다. 2026.12.01 실제 DB 스키마를 기준으로 그렸습니다.</p>
+    'tp-erd': { kind: 'TriPlanner · ERD (전체 테이블)', title: '여행 → 일차 → 일정 항목의 식별 관계', html: `
+      <p>발표에서 두 장으로 나눴던 ERD를 <b>15개 테이블 한 장</b>으로 합쳤습니다. 식별 관계는 실선, 비식별 관계는 점선입니다.</p>
       <ul>
-        <li><b>trip_day</b> (trip_id, day_number), <b>trip_item</b> (trip_id, day_number, item_no): 복합키라서 순서를 바꿔도 항목 번호가 유지됩니다.</li>
-        <li><b>trip_checklist_item</b> (trip_id, item_no), <b>festival_schedule</b> (festival_id, year)도 식별 관계입니다.</li>
-        <li>trip_item → place는 장소 없이 메모만 있는 항목을 위해 0 또는 1(NULL 허용)입니다.</li>
-        <li>UNIQUE: user.email, trip.share_code(공유 링크), place.content_id(TourAPI ID)</li>
-        <li><b>tour_place · tour_region</b>: RAG용 장소 벡터 테이블(전국 47,703곳), FK 없이 지역코드로 참조합니다.</li>
+        <li><b>trip_day</b>(trip_id, day_number), <b>trip_item</b>(trip_id, day_number, item_no): 복합키라 순서를 바꿔도 항목 번호가 유지됩니다.</li>
+        <li><b>trip_checklist_item</b>, <b>festival_schedule</b>(festival_id, year)도 식별 관계, trip_item → place는 0 또는 1입니다.</li>
+        <li><b>고객지원</b>: inquiry(공개·비공개 문의), user_warning(경고 3회 → 강제 탈퇴), notice · faq · site_document</li>
+        <li><b>AI 전용</b>: tour_place(문장 벡터 384차원) · tour_region, 다른 테이블과 FK 없이 content_id로만 대응</li>
+        <li>탈퇴한 회원은 14일 뒤 여행·문의·경고까지 함께 삭제됩니다.</li>
       </ul>` }
   };
   const peek = document.getElementById('doc-peek'), dd = document.getElementById('doc-dialog');
