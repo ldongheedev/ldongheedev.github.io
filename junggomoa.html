@@ -44,6 +44,12 @@
       <article class="aisle"><span class="aisle-no">3번 진열대</span><h3>외부 API 연동</h3><p>네이버 로그인(서버에서 토큰·프로필 조회), 카카오 로그인, 카카오 지도(거래 희망 장소), 다음 우편번호 서비스를 붙였습니다.</p></article>
     </div>
 
+    <h3 class="shelf-title" style="margin-top:28px">문제와 해결</h3>
+    <div class="aisles fixes">
+      <article class="aisle"><span class="aisle-no">문제 1</span><h3>거래 완료 상품이 삭제되지 않음</h3><p><b>원인</b> · 거래요청(traderequest)이 상품을 외래키로 참조하고 있어 삭제 시 Foreign Key Constraint 오류가 났습니다.<br><b>해결</b> · <code>setAutoCommit(false)</code> 트랜잭션 안에서 찜·거래요청·이미지 같은 자식 데이터를 먼저 지우고 상품을 지우도록 바꿨습니다.<br><b>결과</b> · 데이터 무결성을 지키면서 상품을 안전하게 삭제합니다.</p></article>
+      <article class="aisle"><span class="aisle-no">문제 2</span><h3>거래 희망 장소 지도가 표시되지 않음</h3><p><b>원인</b> · 카카오 지도 스크립트와 DOM 렌더링 시점이 어긋나 지도가 빈 화면으로 나왔습니다.<br><b>해결</b> · <code>kakao.maps.load</code> 콜백 안에서 지도를 만들도록 해 로딩 시점을 맞췄습니다.<br><b>결과</b> · 상세 화면에서 판매자 주소의 지도가 정상적으로 표시됩니다.</p></article>
+    </div>
+
 
     <button type="button" class="demo-card d-mart" data-video="videos/junggomoa.mp4" data-title="중고모아 시연" aria-label="중고모아 시연 영상 보기">
       <span class="dc-thumb"><img src="videos/junggomoa.jpg" alt="" loading="lazy"><span class="dc-play" aria-hidden="true">▶</span></span>

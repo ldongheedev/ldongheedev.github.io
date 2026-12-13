@@ -78,6 +78,7 @@ figcaption{font-size:13px;color:var(--muted);margin-top:6px}
 .store-desc{max-width:46em;margin:0;font-size:17px;color:#eaf6ef}
 .storefront .chips li{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.35);color:#fff}
 .aisles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:-22px;position:relative}
+.aisles.fixes{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}
 .aisle{background:#fff;border-radius:var(--radius);padding:20px 18px 16px;border:2px solid #e2dccb;box-shadow:0 6px 0 #e2dccb}
 .aisle-no{display:inline-block;font-size:12px;font-weight:900;background:var(--price);padding:2px 8px;border-radius:4px;transform:rotate(-2deg)}
 .aisle h3{margin:10px 0 6px;font-size:18px}
@@ -179,6 +180,7 @@ dialog#viewer .close{position:fixed;top:14px;right:18px;width:44px;height:44px;b
 @media (max-width:900px){
   .aisles,.signs{grid-template-columns:minmax(0,1fr)}
   .aisles{margin-top:20px}
+  .aisles.fixes{grid-template-columns:minmax(0,1fr)}
   .receipt-row,.hill-head,.two-col{grid-template-columns:minmax(0,1fr)}
   .receipt{max-width:380px}
   .milestones{grid-template-columns:repeat(2,minmax(0,1fr))}
