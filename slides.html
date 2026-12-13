@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>이동희 포트폴리오 · 슬라이드</title>
+<meta name="description" content="이동희 백엔드 개발자 포트폴리오를 슬라이드로 넘겨 봅니다.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2b2724">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="이동희 포폴">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#2b2724;color:#f3eee2;font-family:'Noto Sans KR','Malgun Gothic',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:#2b2724;flex:none}
+.bar a,.bar button{color:#f3eee2;text-decoration:none;font:inherit;font-size:14px;font-weight:700;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 13px;cursor:pointer;white-space:nowrap}
+.bar .ttl{flex:1;min-width:0;font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;color:#e9dfcc}
+.track{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;margin:0;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;padding:6px 8px}
+.sl img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;box-shadow:0 8px 28px rgba(0,0,0,.45);background:#fffcf5}
+.foot{flex:none;display:flex;align-items:center;gap:10px;padding:8px 12px calc(10px + env(safe-area-inset-bottom));background:#2b2724}
+.foot button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#f3eee2;font-size:20px;cursor:pointer;flex:none}
+.foot button:disabled{opacity:.3}
+.prog{flex:1;height:5px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:#c9553d;border-radius:9px;transition:width .25s}
+.cnt{font-size:13px;font-weight:700;min-width:52px;text-align:center;color:#e9dfcc}
+.hint{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(0,0,0,.72);color:#fff;font-size:13px;padding:8px 14px;border-radius:999px;pointer-events:none;transition:opacity .6s;white-space:nowrap}
+#toc{border:0;padding:0;border-radius:16px;width:min(420px,92vw);max-height:80dvh;background:#fffcf5;color:#2b2724}
+#toc::backdrop{background:rgba(0,0,0,.55)}
+#toc header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid #ece4d3;font-weight:800}
+#toc header button{border:0;background:none;font-size:22px;cursor:pointer}
+#toc ol{list-style:none;margin:0;padding:6px 0;overflow:auto;max-height:calc(80dvh - 56px)}
+#toc a{display:flex;gap:12px;padding:10px 16px;color:inherit;text-decoration:none;font-size:15px}
+#toc a span{width:24px;text-align:right;color:#a35a3c;font-weight:800}
+#toc a.on{background:#f6e9dc;font-weight:700}
+@media (min-width:900px){.sl{padding:14px 70px}}
+</style>
+</head>
+<body>
+  <div class="bar">
+    <a href="index.html" aria-label="웹 포트폴리오로">← 웹</a>
+    <div class="ttl" id="ttl">표지</div>
+    <button type="button" id="open-toc">목차</button>
+  </div>
+  <main class="track" id="track">
+    <figure class="sl" id="s1" aria-label="1 / 20 · 표지"><img src="slides/p01.jpg" alt="표지" decoding="async"></figure>
+    <figure class="sl" id="s2" aria-label="2 / 20 · 목차 · 경력"><img src="slides/p02.jpg" alt="목차 · 경력" decoding="async"></figure>
+    <figure class="sl" id="s3" aria-label="3 / 20 · 참여 프로젝트 · 기술 보유"><img src="slides/p03.jpg" alt="참여 프로젝트 · 기술 보유" loading="lazy" decoding="async"></figure>
+    <figure class="sl" id="s4" aria-label="4 / 20 · 01 중고모아"><img src="slides/p04.jpg" alt="01 중고모아" loading="lazy" decoding="async"></figure>
+    <figure class="sl" id="s5" aria-label="5 / 20 · 중고모아 · 프로젝트 설명"><img src="slides/p05.jpg" alt="중고모아 · 프로젝트 설명" loading="lazy" decoding="async"></figure>
+    <figure class="sl" id="s6" aria-label="6 / 20 · 중고모아 · 상품과 거래 · 유스케이스"><img src="slides/p06.jpg" alt="중고모아 · 상품과 거래 · 유스케이스" loading="lazy" decoding="async"></figure>
+    <figure class="sl" id="s7" aria-label="7 / 20 · 중고모아 · 아키텍처 · ERD"><img src="slides/p07.jpg" alt="중고모아 · 아키텍처 · ERD" loading="lazy" decoding="async"></figure>
+    <figure class="sl" id="s8" aria-label="8 / 20 · 중고모아 · 관리자 · 문제 해결"><img src="slides/p08.jpg" alt="중고모아 · 관리자 · 문제 해결" loading="lazy" decoding="async"></figure>
+    <figure class="sl" id="s9" aria-label="9 / 20 · 02 FlatMap"><img src="slides/p09.jpg" alt="02 FlatMap" loading="lazy" decoding="async"></figure>
+    <figure class="sl" id="s10" aria-label="10 / 20 · FlatMap · 설명 · 유스케이스 · 아키텍처"><img src="slides/p10.jpg" alt="FlatMap · 설명 · 유스케이스 · 아키텍처" loading="lazy" decoding="async"></figure>
+    <figure class="sl" id="s11" aria-label="11 / 20 · FlatMap · ERD"><img src="slides/p11.jpg" alt="FlatMap · ERD" loading="lazy" decoding="async"></figure>
+    <figure class="sl" id="s12" aria-label="12 / 20 · FlatMap · 경로 비교 · 급경사지 경고"><img src="slides/p12.jpg" alt="FlatMap · 경로 비교 · 급경사지 경고" loading="lazy" decoding="async"></figure>
+    <figure class="sl" id="s13" aria-label="13 / 20 · 03 TriPlanner"><img src="slides/p13.jpg" alt="03 TriPlanner" loading="lazy" decoding="async"></figure>
+    <figure class="sl" id="s14" aria-label="14 / 20 · TriPlanner · 프로젝트 설명"><img src="slides/p14.jpg" alt="TriPlanner · 프로젝트 설명" loading="lazy" decoding="async"></figure>
+    <figure class="sl" id="s15" aria-label="15 / 20 · TriPlanner · 기술 스택"><img src="slides/p15.jpg" alt="TriPlanner · 기술 스택" loading="lazy" decoding="async"></figure>
+    <figure class="sl" id="s16" aria-label="16 / 20 · TriPlanner · 설계 원칙 · 유스케이스"><img src="slides/p16.jpg" alt="TriPlanner · 설계 원칙 · 유스케이스" loading="lazy" decoding="async"></figure>
+    <figure class="sl" id="s17" aria-label="17 / 20 · TriPlanner · 아키텍처 · ERD"><img src="slides/p17.jpg" alt="TriPlanner · 아키텍처 · ERD" loading="lazy" decoding="async"></figure>
+    <figure class="sl" id="s18" aria-label="18 / 20 · TriPlanner · AI 여행 챗봇 (RAG)"><img src="slides/p18.jpg" alt="TriPlanner · AI 여행 챗봇 (RAG)" loading="lazy" decoding="async"></figure>
+    <figure class="sl" id="s19" aria-label="19 / 20 · TriPlanner · 여행 일정과 동선"><img src="slides/p19.jpg" alt="TriPlanner · 여행 일정과 동선" loading="lazy" decoding="async"></figure>
+    <figure class="sl" id="s20" aria-label="20 / 20 · TriPlanner · 여행 알림 · 문제 해결"><img src="slides/p20.jpg" alt="TriPlanner · 여행 알림 · 문제 해결" loading="lazy" decoding="async"></figure>
+  </main>
+  <div class="foot">
+    <button type="button" id="prev" aria-label="이전">‹</button>
+    <div class="prog"><i id="bar"></i></div>
+    <div class="cnt" id="cnt">1 / 20</div>
+    <button type="button" id="next" aria-label="다음">›</button>
+  </div>
+  <div class="hint" id="hint">옆으로 넘겨 보세요</div>
+  <dialog id="toc"><header>목차<button type="button" aria-label="닫기">×</button></header><ol>
+      <li><a href="#s1" data-i="0"><span>1</span>표지</a></li>
+      <li><a href="#s2" data-i="1"><span>2</span>목차 · 경력</a></li>
+      <li><a href="#s3" data-i="2"><span>3</span>참여 프로젝트 · 기술 보유</a></li>
+      <li><a href="#s4" data-i="3"><span>4</span>01 중고모아</a></li>
+      <li><a href="#s5" data-i="4"><span>5</span>중고모아 · 프로젝트 설명</a></li>
+      <li><a href="#s6" data-i="5"><span>6</span>중고모아 · 상품과 거래 · 유스케이스</a></li>
+      <li><a href="#s7" data-i="6"><span>7</span>중고모아 · 아키텍처 · ERD</a></li>
+      <li><a href="#s8" data-i="7"><span>8</span>중고모아 · 관리자 · 문제 해결</a></li>
+      <li><a href="#s9" data-i="8"><span>9</span>02 FlatMap</a></li>
+      <li><a href="#s10" data-i="9"><span>10</span>FlatMap · 설명 · 유스케이스 · 아키텍처</a></li>
+      <li><a href="#s11" data-i="10"><span>11</span>FlatMap · ERD</a></li>
+      <li><a href="#s12" data-i="11"><span>12</span>FlatMap · 경로 비교 · 급경사지 경고</a></li>
+      <li><a href="#s13" data-i="12"><span>13</span>03 TriPlanner</a></li>
+      <li><a href="#s14" data-i="13"><span>14</span>TriPlanner · 프로젝트 설명</a></li>
+      <li><a href="#s15" data-i="14"><span>15</span>TriPlanner · 기술 스택</a></li>
+      <li><a href="#s16" data-i="15"><span>16</span>TriPlanner · 설계 원칙 · 유스케이스</a></li>
+      <li><a href="#s17" data-i="16"><span>17</span>TriPlanner · 아키텍처 · ERD</a></li>
+      <li><a href="#s18" data-i="17"><span>18</span>TriPlanner · AI 여행 챗봇 (RAG)</a></li>
+      <li><a href="#s19" data-i="18"><span>19</span>TriPlanner · 여행 일정과 동선</a></li>
+      <li><a href="#s20" data-i="19"><span>20</span>TriPlanner · 여행 알림 · 문제 해결</a></li>
+  </ol></dialog>
+<script>
+(() => {
+  const track = document.getElementById('track'), sl = [...track.children], N = sl.length;
+  const titles = sl.map(s => s.querySelector('img').alt);
+  const cnt = document.getElementById('cnt'), bar = document.getElementById('bar'), ttl = document.getElementById('ttl');
+  const prev = document.getElementById('prev'), next = document.getElementById('next');
+  const toc = document.getElementById('toc'), links = [...toc.querySelectorAll('a')];
+  let cur = 0;
+  const show = i => {
+    cur = i; cnt.textContent = (i + 1) + ' / ' + N; bar.style.width = ((i + 1) / N * 100) + '%';
+    ttl.textContent = titles[i]; prev.disabled = i === 0; next.disabled = i === N - 1;
+    links.forEach((a, k) => a.classList.toggle('on', k === i));
+    history.replaceState(null, '', '#s' + (i + 1));
+    [i + 1, i + 2].forEach(k => { if (sl[k]) sl[k].querySelector('img').loading = 'eager'; });
+  };
+  const go = i => { i = Math.max(0, Math.min(N - 1, i)); track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' }); };
+  let t = 0;
+  track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => { const i = Math.round(track.scrollLeft / track.clientWidth); if (i !== cur) show(i); }, 60); }, { passive: true });
+  prev.onclick = () => go(cur - 1); next.onclick = () => go(cur + 1);
+  addEventListener('keydown', e => {
+    if (toc.open) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(cur + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
+    if (e.key === 'Home') go(0); if (e.key === 'End') go(N - 1);
+  });
+  document.getElementById('open-toc').onclick = () => toc.showModal();
+  toc.querySelector('header button').onclick = () => toc.close();
+  toc.addEventListener('click', e => { if (e.target === toc) toc.close(); });
+  links.forEach(a => a.onclick = e => { e.preventDefault(); toc.close(); track.scrollTo({ left: +a.dataset.i * track.clientWidth }); });
+  addEventListener('resize', () => track.scrollTo({ left: cur * track.clientWidth }));
+  const m = location.hash.match(/^#s(\d+)$/), start = m ? Math.min(N, +m[1]) - 1 : 0;
+  requestAnimationFrame(() => { track.scrollTo({ left: start * track.clientWidth }); show(start); });
+  setTimeout(() => document.getElementById('hint').style.opacity = 0, 2600);
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+</script>
+</body>
+</html>
