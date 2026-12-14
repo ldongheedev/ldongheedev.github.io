@@ -147,6 +147,7 @@
         <li><b>공통 부품</b>: 트랜잭션(commit·rollback), DBManager(JDBC 연결), FileUtil(이미지 업로드), 공통 header·footer</li>
         <li><b>거래 처리</b>: 거래 요청 → 알림 → 수락 → 판매 완료 표시까지 여러 테이블을 바꾸므로 한 트랜잭션으로 묶고, 실패하면 rollback합니다.</li>
         <li><b>데이터·외부</b>: MariaDB 11.8(테이블 10개·외래키 9개), 업로드 폴더, 카카오 지도·로그인, 네이버 로그인, 다음 우편번호</li>
+        <li><b>실행환경</b>: 로컬 PC(Windows)에서 Eclipse로 Tomcat 11(Servlet 6.1)에 올려 실행, Java 21, MariaDB 11.8(포트 3308)에 MariaDB Connector/J 3.5.6으로 연결. 따로 배포하지는 않았습니다.</li>
       </ul>` },
     'jsp-erd': { kind: '중고모아 · ERD (전체 테이블)', title: '회원을 중심으로 얽힌 거래 데이터', html: `
       <p>테이블 10개를 한 장에 담았습니다. IE(까마귀발) 표기로, 막대(‖)는 정확히 1, 원과 까마귀발(○&lt;)은 0개 이상, 점선은 비식별 관계입니다.</p>
@@ -169,11 +170,12 @@
     'fm-arch': { kind: 'FlatMap · 시스템 아키텍처', title: '공간 데이터를 다루는 Spring Boot 백엔드', html: `
       <p>요청이 위에서 아래로 내려가며 처리되고, 오른쪽 칸은 경로 점수를 매기는 순서입니다.</p>
       <ul>
-        <li><b>보안·연결</b>: Nginx 프록시, 카카오 OAuth, JWT 쿠키 인증, 수집·재계산 API는 Admin API Key로 보호, 운영 프로필에 개발용 기본값이 남아 있으면 기동 거부</li>
+        <li><b>보안·연결</b>: Vite 개발 서버가 /api를 백엔드로 프록시, 카카오 OAuth, JWT 쿠키 인증, 수집·재계산 API는 Admin API Key로 보호, 운영 프로필에 개발용 기본값이 남아 있으면 기동 거부</li>
         <li><b>처리 구조</b>: Controller → Service → JdbcTemplate(PostGIS)·JPA. 공간 계산은 DB에서 합니다.</li>
         <li><b>HostGuard</b>: 외부 API가 IP를 차단하면 감지해 60분간 멈추고, 실패하면 DB를 바꾸지 않습니다. <b>CSV 적재</b>는 전체 검증 후 한 번에 교체합니다.</li>
         <li><b>점수 순서</b>: T Map 후보 4종 → A 야간 시설 밀도 → B 경사 구간 비율 → C 날씨 보정 → 이동 기준·보행 유형 가중치 → 급경사지 경고·정렬</li>
         <li><b>테스트</b>: 백엔드 469개(실제 PostGIS 통합 테스트 포함), 프론트 105개</li>
+        <li><b>실행환경</b>: 로컬 PC에서 프론트(Vite 5 개발 서버, :3000), 백엔드(Java 17 · Spring Boot 3.2, :8080), PostgreSQL + PostGIS(:5432)를 띄워 실행했습니다. 배포용 Docker 설정은 작성만 했고 실행하지는 않았습니다.</li>
       </ul>` },
     'fm-erd': { kind: 'FlatMap · ERD (전체 테이블)', title: 'FK 대신 공간 연산으로 결합하는 스키마', html: `
       <p>테이블 11개를 한 장에 담았습니다. 시설·레이어 테이블은 외래키 없이 <b>PostGIS ST_DWithin(미터 단위)</b>으로 경로선과 결합하고, 외래키는 users–favorites 하나입니다.</p>
@@ -194,7 +196,7 @@
         <li>외부 시스템: 네이버 API, Amazon Bedrock, 공공데이터·뉴스 API, 메일 서버</li>
       </ul>` },
     'tp-arch': { kind: 'TriPlanner · 시스템 아키텍처', title: 'Spring Boot와 RAG 서버를 나눈 구조', html: `
-      <p>요청이 위에서 아래로 내려가며 처리되고, 백엔드는 AI 서버를 불러 일정을 만듭니다. AWS EC2에서 Docker Compose로 web · backend · rag 컨테이너 3개를 운영합니다.</p>
+      <p>요청이 위에서 아래로 내려가며 처리되고, 백엔드는 AI 서버를 불러 일정을 만듭니다. AWS EC2(t3.small, Ubuntu 24.04)에서 Docker Compose로 web(Nginx 1.27 + React 빌드) · backend(Java 25 · Spring Boot) · rag(Python 3.13 · FastAPI) 컨테이너 3개를 운영하고, DB는 Amazon RDS(MySQL 8)입니다.</p>
       <ul>
         <li><b>보안·연결</b>: Nginx(/api 중계), Spring Security, JWT, 네이버 OAuth, /api/admin은 ADMIN만</li>
         <li><b>애플리케이션</b>: Controller 16개 → Service → Repository(JPA), 기능별 패키지와 공통 부품(AI 챗봇 중계·응답 캐시·외부 API·예외 처리)</li>
