@@ -333,7 +333,7 @@ body.sub .mart .pager,body.sub .pager{background:transparent}
 /* ===== 경력 페이지 ===== */
 .career-page{padding-block:48px 8px;min-height:calc(100svh - 160px)}
 .cv-web{display:grid;grid-template-columns:240px minmax(0,1fr);gap:36px;margin-top:26px;align-items:start}
-.cv-me{margin:0;position:sticky;top:80px;text-align:center}
+.cv-me{margin:0;position:static;align-self:start;text-align:center}
 .cv-me img{width:100%;height:auto;border-radius:12px;border:1px solid #ddd3c0;background:#fff}
 .cv-me figcaption{margin-top:10px;display:flex;flex-direction:column}
 .cv-me figcaption b{font-size:20px}
