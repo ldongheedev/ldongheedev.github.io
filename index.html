@@ -2,7 +2,12 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 폰에서는 모든 내용을 한 페이지(all.html)로 이어서 아래로 내려 본다 */
+(function(){if(/all\.html$/.test(location.pathname))return;if(!(matchMedia('(max-width: 820px)').matches||Math.min(screen.width,screen.height)<=600))return;
+var m={junggomoa:'mart',flatmap:'hill',triplanner:'agency',stack:'infra',career:'career'},k=(location.pathname.match(/([a-z]+)\.html$/)||[])[1];
+location.replace('all.html'+(m[k]?'#'+m[k]:''));})();</script>
 <title>이동희 · 백엔드 개발자 포트폴리오</title>
 <meta name="description" content="중고모아, FlatMap, TriPlanner — 백엔드 개발자 이동희의 포트폴리오">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -190,7 +195,6 @@
     <h1><span class="nw">데이터가 흐르는 길을</span><br><span class="nw">설계하는 개발자,</span><br><span class="nw">이동희</span></h1>
     <p class="lede">흩어진 공공데이터를 모아 믿을 수 있는 API로 만들고, 실패해도 데이터가 망가지지 않는 서버를 만듭니다. 건물이나 위쪽 메뉴를 누르면 각 프로젝트 페이지로 이동합니다.</p>
     <div class="cta"><a class="btn" href="junggomoa.html">프로젝트 보기</a><a class="btn ghost" href="stack.html">기술 스택 보기</a></div>
-    <div class="slide-pick"><span>포트폴리오를 슬라이드로</span><a href="slides.html?m=h"><i class="ico-h"></i>가로</a><a href="slides.html?m=v"><i class="ico-v"></i>세로</a></div>
   </div>
 </section>
 

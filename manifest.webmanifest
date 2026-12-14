@@ -3,11 +3,11 @@
   "short_name": "이동희 포폴",
   "description": "중고모아 · FlatMap · TriPlanner 프로젝트 포트폴리오",
   "lang": "ko",
-  "start_url": "./slides.html",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#fffcf5",
-  "theme_color": "#2b2724",
+  "theme_color": "#c9553d",
   "icons": [
     {
       "src": "img/app-192.png",
@@ -20,16 +20,6 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "웹 포트폴리오",
-      "url": "./index.html"
-    },
-    {
-      "name": "슬라이드",
-      "url": "./slides.html"
     }
   ]
 }

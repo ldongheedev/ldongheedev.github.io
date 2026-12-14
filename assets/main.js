@@ -235,6 +235,23 @@
     document.getElementById('doc-text').innerHTML = d.html;
     dd.showModal ? dd.showModal() : dd.setAttribute('open', '');
   };
+  // 폰 한 페이지(all.html): 설계 문서 설명을 그림 아래에 펼쳐 둔다 (누르지 않아도 읽힘)
+  if (document.body.classList.contains('all')) {
+    document.querySelectorAll('figure.doc[data-doc]').forEach(f => {
+      const d = DOCS[f.dataset.doc]; if (!d) return;
+      const box = document.createElement('div'); box.className = 'doc-inline';
+      box.innerHTML = `<h4>${d.title}</h4>${d.html}<a href="${f.querySelector('img').getAttribute('src')}" target="_blank" rel="noopener">그림 크게 보기 ↗</a>`;
+      f.after(box);
+    });
+    document.querySelectorAll('.blueprint-title small').forEach(s => { s.textContent = '그림을 누르면 크게 볼 수 있어요'; });
+    // 내려 보는 위치에 맞춰 위쪽 메뉴 표시
+    const links = [...document.querySelectorAll('.topbar nav a[href^="#"]')];
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(a => a.getAttribute('href') === '#' + e.target.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('body.all > section[id]').forEach(s => io.observe(s));
+  }
   if (!fine) document.querySelectorAll('.blueprint-title small').forEach(s => { s.textContent = '누르면 크게 · 설명'; });
   document.querySelectorAll('figure.doc').forEach(f => {
     const key = f.dataset.doc;
@@ -294,11 +311,4 @@
 // 홈 화면에 추가하면 앱처럼 열리도록 서비스 워커 등록
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   navigator.serviceWorker.register('sw.js').catch(() => {});
-}
-
-// 폰에서는 슬라이드로 넘겨 보는 버튼을 띄운다
-if (matchMedia('(max-width: 820px), (hover: none)').matches && !document.querySelector('.slide-pick') && !document.getElementById('slide-fab')) {
-  const a = document.createElement('a');
-  a.id = 'slide-fab'; a.href = 'slides.html'; a.textContent = '슬라이드로 보기';
-  document.body.appendChild(a);
 }

@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 폰에서는 모든 내용을 한 페이지(all.html)로 이어서 아래로 내려 본다 */
+(function(){if(/all\.html$/.test(location.pathname))return;if(!(matchMedia('(max-width: 820px)').matches||Math.min(screen.width,screen.height)<=600))return;
+var m={junggomoa:'mart',flatmap:'hill',triplanner:'agency',stack:'infra',career:'career'},k=(location.pathname.match(/([a-z]+)\.html$/)||[])[1];
+location.replace('all.html'+(m[k]?'#'+m[k]:''));})();</script>
+<title>이동희 · 백엔드 개발자 포트폴리오</title>
+<meta name="description" content="중고모아 — JSP · Servlet · JDBC 중고 거래 사이트">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Brush+Script&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#c9553d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="이동희 포폴">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="sub all">
+<header class="topbar">
+  <a class="brand" href="#city">이동희<span>Backend Developer</span></a>
+  <nav aria-label="프로젝트 길안내">
+    <a href="#mart" class="nav-mart">중고모아</a>
+    <a href="#hill" class="nav-hill">FlatMap</a>
+    <a href="#agency" class="nav-agency">TriPlanner</a>
+    <a href="#infra" class="nav-infra">기술 스택</a>
+    <a href="#career" class="nav-career">경력</a>
+  </nav>
+</header>
+<section id="city" class="city">
+  <svg class="city-scene scene-water" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+      <filter id="wash" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="20" xChannelSelector="R" yChannelSelector="B" result="d"/><feGaussianBlur in="d" stdDeviation="0.9"/></filter>
+      <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="2"/><feColorMatrix values="0 0 0 0 0.35  0 0 0 0 0.3  0 0 0 0 0.22  0 0 0 0.09 0"/></filter>
+      <linearGradient id="skywash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9d0dd" stop-opacity=".75"/><stop offset=".7" stop-color="#d9e5e8" stop-opacity=".25"/><stop offset="1" stop-color="#f3eee2" stop-opacity="0"/></linearGradient>
+      <linearGradient id="hillwash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fbf86"/><stop offset="1" stop-color="#c9d9a8"/></linearGradient>
+    </defs>
+    <rect width="1440" height="720" fill="#f3eee2"/>
+    <rect x="-40" y="-20" width="1520" height="380" fill="url(#skywash)" filter="url(#wash)"/>
+    <g id="moon"><circle cx="980" cy="104" r="34" fill="#f0bf86" opacity=".55" filter="url(#wash)"/><circle cx="980" cy="104" r="31" fill="none" stroke="#b9805a" stroke-width="1.2" opacity=".6" filter="url(#sketch)"/></g>
+    <path d="M-20,430 C120,380 220,400 330,360 C430,325 520,372 640,350 C760,328 860,300 980,318 C1100,336 1220,290 1460,300 L1460,520 L-20,520 Z" fill="#c8d2cc" opacity=".45" filter="url(#wash)"/>
+    <path d="M-20,430 C120,380 220,400 330,360 C430,325 520,372 640,350 C760,328 860,300 980,318 C1100,336 1220,290 1460,300" fill="none" stroke="#9aa5a3" stroke-width="1.3" filter="url(#sketch)"/>
+    <g id="skyline-far" filter="url(#sketch)"></g>
+    <g id="skyline-near" filter="url(#sketch)"></g>
+
+    <!-- 언덕: 위에 TriPlanner -->
+    <path d="M880,620 C950,612 990,452 1066,394 C1090,378 1120,374 1460,374 L1460,640 L880,640 Z" fill="url(#hillwash)" opacity=".85" filter="url(#wash)"/>
+    <path d="M880,620 C950,612 990,452 1066,394 C1090,378 1120,374 1460,374" fill="none" stroke="#5c6e4a" stroke-width="1.6" filter="url(#sketch)"/>
+    <g filter="url(#wash)" opacity=".85"><circle cx="1336" cy="330" r="28" fill="#87ab6c"/><circle cx="1374" cy="342" r="19" fill="#a3c486"/><circle cx="1090" cy="352" r="16" fill="#a3c486"/></g>
+    <g fill="none" stroke="#4f5f3f" stroke-width="1.5" filter="url(#sketch)"><path d="M1342,356 v20 M1092,366 v10"/><path d="M1308,334 q0,-36 30,-32 q32,6 28,34"/></g>
+    <!-- 땅 -->
+    <rect x="-30" y="618" width="1500" height="120" fill="#d9d1bf" opacity=".7" filter="url(#wash)"/>
+
+    <!-- 길 ①: 아래 평지 (마트 앞) -->
+    <path d="M-20,640 L1180,640" fill="none" stroke="#c9bfa9" stroke-width="30" stroke-linecap="round" opacity=".8" filter="url(#wash)"/>
+    <g fill="none" stroke="#4a4540" stroke-width="1.4" filter="url(#sketch)"><path d="M-20,655 L1190,655"/><path d="M-20,625 L880,625"/></g>
+    <path d="M-20,640 L880,640" fill="none" stroke="#6b6359" stroke-width="1.6" stroke-dasharray="14 18" filter="url(#sketch)"/>
+
+    <!-- 길 ②: 곧장 올라가는 가파른 길 -->
+    <path id="road-steep" d="M890,640 C950,636 985,452 1066,394 C1086,382 1110,380 1200,384" fill="none" stroke="#4a4540" stroke-width="24" stroke-linecap="round" filter="url(#sketch)" opacity=".85"/>
+    <path d="M890,640 C950,636 985,452 1066,394 C1086,382 1110,380 1200,384" fill="none" stroke="#e8dcc6" stroke-width="20" stroke-linecap="round"/>
+    <path d="M890,640 C950,636 985,452 1066,394" fill="none" stroke="#e07b2a" stroke-width="2" stroke-dasharray="8 8" opacity=".75"/>
+
+    <!-- 길 ③: 언덕을 지그재그로 돌아 올라가는 완만한 길 -->
+    <path d="M900,640 L1170,640 C1230,640 1250,612 1212,596 L1120,556 C1086,542 1092,516 1126,508 L1214,486 C1250,477 1252,452 1218,446 L1150,428 C1122,421 1128,394 1160,390 L1200,386" fill="none" stroke="#4a4540" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)" opacity=".85"/>
+    <path id="road-gentle" d="M900,640 L1170,640 C1230,640 1250,612 1212,596 L1120,556 C1086,542 1092,516 1126,508 L1214,486 C1250,477 1252,452 1218,446 L1150,428 C1122,421 1128,394 1160,390 L1200,386" fill="none" stroke="#efe6d2" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M900,640 L1170,640 C1230,640 1250,612 1212,596 L1120,556 C1086,542 1092,516 1126,508 L1214,486 C1250,477 1252,452 1218,446 L1150,428 C1122,421 1128,394 1160,390 L1200,386" fill="none" stroke="#5c8a5a" stroke-width="1.6" stroke-dasharray="10 10" filter="url(#sketch)"/>
+    <!-- 언덕 위 길 -->
+    <path d="M1180,384 L1460,380" fill="none" stroke="#4a4540" stroke-width="22" stroke-linecap="round" filter="url(#sketch)" opacity=".85"/>
+    <path d="M1180,384 L1460,380" fill="none" stroke="#efe6d2" stroke-width="18" stroke-linecap="round"/>
+
+    <!-- 가파른 길 옆: 붕괴위험 급경사지 -->
+    <g class="hazard">
+      <ellipse cx="1004" cy="486" rx="30" ry="18" fill="#f0a46a" opacity=".55" filter="url(#wash)"/>
+      <g stroke="#d9772f" stroke-width="1.2" opacity=".8" filter="url(#sketch)"><path d="M982,494 l12,-12 M992,500 l16,-16 M1004,502 l16,-16 M1016,498 l10,-10"/></g>
+      <path d="M970,470 V440" stroke="#4a4540" stroke-width="1.8" filter="url(#sketch)"/>
+      <path d="M959,442 l11,-19 l11,19 Z" fill="#efc65a" stroke="#3d3833" stroke-width="1.4" filter="url(#sketch)"/>
+      <text x="970" y="440" text-anchor="middle" font-size="11" font-weight="900" fill="#3d3833">!</text>
+    </g>
+    <!-- 보안등 -->
+    <g filter="url(#wash)"><circle cx="576" cy="562" r="20" fill="#f6d98b" opacity=".5"/><circle cx="1126" cy="586" r="16" fill="#f6d98b" opacity=".5"/></g>
+    <g fill="none" stroke="#4a4540" stroke-width="2" stroke-linecap="round" filter="url(#sketch)"><path d="M560,622 V566 q0,-9 11,-9 h7"/><path d="M1112,632 V590 q0,-8 9,-8 h6"/></g>
+    <g stroke="#3d3833" stroke-width="1.3" filter="url(#sketch)"><path d="M572,557 h12 l-2,6 h-8 Z" fill="#f1cc5e"/><path d="M1121,582 h10 l-2,5 h-6 Z" fill="#f1cc5e"/></g>
+
+    <!-- 중고모아 -->
+    <a href="#mart" class="bld" aria-label="중고모아 보기">
+      <g filter="url(#wash)" opacity=".9">
+        <rect x="622" y="432" width="238" height="190" fill="#efe3c8"/>
+        <rect x="620" y="430" width="240" height="34" fill="#7fb08b"/>
+        <path d="M612,466 L868,466 L856,500 L624,500 Z" fill="#a9cdb1"/>
+        <g fill="#6aa47a"><rect x="616" y="466" width="22" height="34"/><rect x="660" y="466" width="22" height="34"/><rect x="704" y="466" width="22" height="34"/><rect x="748" y="466" width="22" height="34"/><rect x="792" y="466" width="22" height="34"/><rect x="836" y="466" width="22" height="34"/></g>
+        <rect x="640" y="518" width="52" height="62" fill="#b8d3db"/><rect x="790" y="518" width="52" height="62" fill="#b8d3db"/>
+        <rect x="648" y="560" width="18" height="12" fill="#f1cc5e"/><rect x="804" y="548" width="22" height="12" fill="#e8a25c"/>
+      </g>
+      <rect id="door-mart" x="709" y="521" width="62" height="100" fill="#3d3833" opacity="0"/>
+      <g fill="none" stroke="#3d3833" stroke-width="1.6" stroke-linejoin="round" filter="url(#sketch)">
+        <path d="M620,430 L860,430 L860,622 L620,622 Z M620,464 L860,464"/>
+        <path d="M610,466 L870,466 L858,500 L622,500 Z M632,466 L630,500 M676,466 L674,500 M720,466 L719,500 M764,466 L764,500 M808,466 L809,500 M852,466 L854,500"/>
+        <path d="M638,516 h56 v66 h-56 Z M788,516 h56 v66 h-56 Z M708,520 h64 v102 M740,520 v102"/>
+      </g>
+      <text x="740" y="455" text-anchor="middle" class="hand" font-size="27" fill="#2f3a2f">중고모아</text>
+    </a>
+    <!-- FlatMap 표지판 (갈림길) -->
+    <a href="#hill" class="bld" aria-label="FlatMap 보기">
+      <path d="M1000,580 L1001,626" stroke="#4a4540" stroke-width="2.4" filter="url(#sketch)"/>
+      <rect x="974" y="534" width="52" height="52" transform="rotate(45 1000 560)" fill="#efc65a" opacity=".85" filter="url(#wash)"/>
+      <rect x="974" y="534" width="52" height="52" transform="rotate(45 1000 560)" fill="none" stroke="#3d3833" stroke-width="1.8" filter="url(#sketch)"/>
+      <path d="M983,569 L1017,548 L1017,569 Z" fill="#3d3833" opacity=".85" filter="url(#sketch)"/>
+      <text x="1000" y="522" text-anchor="middle" class="tag-label">FlatMap</text>
+    </a>
+    <!-- 언덕 위 TriPlanner -->
+    <a href="#agency" class="bld" aria-label="TriPlanner 보기">
+      <g filter="url(#wash)" opacity=".92">
+        <rect x="1102" y="214" width="192" height="166" fill="#e6ebf0"/>
+        <rect x="1100" y="212" width="196" height="40" fill="#8eaedc"/>
+        <rect x="1116" y="266" width="44" height="38" fill="#bcd0ec"/><rect x="1236" y="266" width="44" height="38" fill="#bcd0ec"/>
+        <rect x="1174" y="306" width="50" height="74" fill="#7b8db0"/>
+      </g>
+      <rect id="door-agency" x="1175" y="307" width="48" height="72" fill="#2a3452" opacity="0"/>
+      <g fill="none" stroke="#3d3833" stroke-width="1.6" stroke-linejoin="round" filter="url(#sketch)">
+        <path d="M1100,212 h196 v168 h-196 Z M1100,252 h196 M1116,266 h44 v38 h-44 Z M1236,266 h44 v38 h-44 Z M1174,380 v-74 h50 v74 M1199,306 v74"/>
+        <path d="M1150,168 l52,-12 l14,-16 l7,3 l-7,17 l28,4 l-2,7 l-30,-1 l-15,17 l-7,-1 l7,-17 l-44,4 z"/>
+      </g>
+      <text x="1198" y="240" text-anchor="middle" class="hand" font-size="24" fill="#22305a">TriPlanner</text>
+    </a>
+    <rect width="1440" height="720" filter="url(#grain)" pointer-events="none"/>
+
+    <!-- FlatMap 휴대폰 화면: 두 길 비교 -->
+    <g id="phone-pop" opacity="0" pointer-events="none">
+      <path d="M-2,4 L10,-14 L18,-10 Z" fill="#3d3833"/>
+      <g transform="translate(6,-196) scale(1.25)">
+        <rect width="104" height="150" rx="12" fill="#3d3833"/>
+        <rect x="5" y="16" width="94" height="122" rx="5" fill="#f3f1e6"/>
+        <circle cx="52" cy="144" r="3" fill="#6b6359"/>
+        <text x="52" y="12" text-anchor="middle" font-size="9" font-weight="700" fill="#f3eee2" font-family="Noto Sans KR,sans-serif">FlatMap</text>
+        <path d="M10,68 L92,68 L92,22 C70,22 40,40 10,68 Z" fill="#dfe9d2"/>
+        <path d="M14,66 C36,60 52,40 86,24" fill="none" stroke="#e07b2a" stroke-width="2.2" stroke-dasharray="4 3"/>
+        <path d="M44,47 l5,-9 l5,9 Z" fill="#f6c343" stroke="#3d3833" stroke-width=".9"/><text x="49" y="46" text-anchor="middle" font-size="6" font-weight="900" fill="#3d3833">!</text>
+        <path d="M14,66 H70 L82,60 L46,52 L80,42 L52,34 L86,24" fill="none" stroke="#4f9a62" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="14" cy="66" r="3" fill="#c9553d"/><circle cx="86" cy="24" r="3" fill="#3266d6"/>
+        <rect x="9" y="76" width="86" height="27" rx="4" fill="#e3f0e6" stroke="#4f9a62" stroke-width="1"/>
+        <text x="14" y="87" font-size="8" font-weight="700" fill="#2f6b45" font-family="Noto Sans KR,sans-serif">돌아가는 길 · 높은 편 ✓</text>
+        <text x="14" y="98" font-size="6.6" fill="#3f5a48" font-family="Noto Sans KR,sans-serif">경사 완만 · 조금 더 걸어요</text>
+        <rect x="9" y="107" width="86" height="27" rx="4" fill="#fbebdd" stroke="#e07b2a" stroke-width="1"/>
+        <text x="14" y="118" font-size="8" font-weight="700" fill="#a2531f" font-family="Noto Sans KR,sans-serif">직진 오르막 · 낮은 편</text>
+        <text x="14" y="129" font-size="6.6" fill="#7a4a2a" font-family="Noto Sans KR,sans-serif">⚠ 급경사 · 붕괴위험 구간</text>
+      </g>
+    </g>
+    <!-- 걷는 사람 -->
+    <g id="walker" transform="translate(-30,640)">
+      <g id="walker-body" stroke="#2f2b27" stroke-width="2" stroke-linecap="round" fill="none">
+        <g id="suitcase" opacity="0">
+          <path d="M-6,-6 L-15,-1"/>
+          <rect x="-27" y="-1" width="13" height="16" rx="2" fill="#c9553d" stroke-width="1.6"/>
+          <path d="M-23,3 v8 M-18,3 v8" stroke="#f3eee2" stroke-width="1.2"/>
+          <circle cx="-24" cy="16.5" r="1.8" fill="#2f2b27" stroke="none"/><circle cx="-17" cy="16.5" r="1.8" fill="#2f2b27" stroke="none"/>
+        </g>
+        <g id="walker-head">
+          <circle cx="0" cy="-30" r="5.5" fill="#f3eee2"/>
+          <path d="M-7,-35 q7,-7 14,0" stroke-width="2.4"/>
+          <circle cx="2.4" cy="-30.5" r=".9" fill="#2f2b27" stroke="none"/>
+        </g>
+        <path d="M0,-24 L0,-10"/>
+        <path id="walker-arm-l" d="M0,-20 L-6,-13"/>
+        <g id="phone" opacity="0"><rect x="6.5" y="-31" width="6" height="10" rx="1.2" fill="#3d3833" stroke="none"/><rect x="7.5" y="-29.8" width="4" height="7" rx=".6" fill="#cfe8d6" stroke="none"/></g>
+        <path d="M0,-20 L6,-15"/>
+        <path class="legs" d="M0,-10 L-5,-1 M0,-10 L5,-1"/>
+        <path d="M-3,-23 q3,4 7,0" stroke="#c9553d" stroke-width="3"/>
+        <g id="basket" opacity="0">
+          <path d="M5,-15 L10,-12"/>
+          <path d="M5,-12 h12 l-2,9 h-8 Z" fill="#8fb27a" stroke-width="1.6"/>
+          <path d="M7,-12 q4,-7 8,0" stroke-width="1.4"/>
+          <circle cx="9" cy="-13" r="1.6" fill="#e8a25c" stroke="none"/><circle cx="13" cy="-13.5" r="1.6" fill="#f1cc5e" stroke="none"/>
+        </g>
+      </g>
+    </g>
+  </svg>
+
+
+  <div class="city-copy">
+    <p class="kicker">백엔드 개발자 · 신구대학교 컴퓨터소프트웨어과</p>
+    <h1><span class="nw">데이터가 흐르는 길을</span><br><span class="nw">설계하는 개발자,</span><br><span class="nw">이동희</span></h1>
+    <p class="lede">흩어진 공공데이터를 모아 믿을 수 있는 API로 만들고, 실패해도 데이터가 망가지지 않는 서버를 만듭니다. 건물이나 위쪽 메뉴를 누르면 각 프로젝트 페이지로 이동합니다.</p>
+    <div class="cta"><a class="btn" href="#mart">프로젝트 보기</a><a class="btn ghost" href="#infra">기술 스택 보기</a></div>
+  </div>
+</section>
+<section id="mart" class="mart">
+  <div class="storefront">
+    <div class="awning" aria-hidden="true"></div>
+    <div class="wrap store-head">
+      <p class="store-no">PROJECT 01</p>
+      <h2 class="store-sign">중고모아</h2>
+      <p class="store-desc">상품 등록부터 거래 요청·완료, 알림, 고객센터, 관리자 통계까지 갖춘 중고 거래 웹사이트입니다. 프레임워크 없이 Servlet과 JDBC로 MVC 구조를 직접 세웠습니다.</p>
+      <ul class="chips"><li>2025.10 – 2025.12</li><li>3인 팀 · 기말 프로젝트</li><li>JSP · Servlet · JDBC · MariaDB · Tomcat 11</li></ul>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="aisles">
+      <article class="aisle"><span class="aisle-no">1번 진열대</span><h3>MVC Model 2를 손으로 세우기</h3><p>@WebServlet 컨트롤러 4개(/member · /product · /trade · /customer)가 요청을 받고, DAO 5개와 DTO 6종이 데이터를 다루며, JSP 51개가 화면을 그립니다. 계층을 직접 나눠 본 경험이 이후 Spring 구조를 이해하는 바탕이 됐습니다.</p></article>
+      <article class="aisle"><span class="aisle-no">2번 진열대</span><h3>거래는 트랜잭션으로 묶는다</h3><p>거래 요청·수락·완료처럼 여러 테이블을 바꾸는 작업은 <code>setAutoCommit(false)</code> → <code>commit</code> / <code>rollback</code>으로 묶어, 중간에 실패해도 상품 상태와 거래 기록이 어긋나지 않게 했습니다.</p></article>
+      <article class="aisle"><span class="aisle-no">3번 진열대</span><h3>외부 API 연동</h3><p>네이버 로그인(서버에서 토큰·프로필 조회), 카카오 로그인, 카카오 지도(거래 희망 장소), 다음 우편번호 서비스를 붙였습니다.</p></article>
+    </div>
+
+    <h3 class="shelf-title" style="margin-top:28px">문제와 해결</h3>
+    <div class="aisles fixes">
+      <article class="aisle"><span class="aisle-no">문제 1</span><h3>거래 완료 상품이 삭제되지 않음</h3><p><b>원인</b> · 거래요청(traderequest)이 상품을 외래키로 참조하고 있어 삭제 시 Foreign Key Constraint 오류가 났습니다.<br><b>해결</b> · <code>setAutoCommit(false)</code> 트랜잭션 안에서 찜·거래요청·이미지 같은 자식 데이터를 먼저 지우고 상품을 지우도록 바꿨습니다.<br><b>결과</b> · 데이터 무결성을 지키면서 상품을 안전하게 삭제합니다.</p></article>
+      <article class="aisle"><span class="aisle-no">문제 2</span><h3>거래 희망 장소 지도가 표시되지 않음</h3><p><b>원인</b> · 카카오 지도 스크립트와 DOM 렌더링 시점이 어긋나 지도가 빈 화면으로 나왔습니다.<br><b>해결</b> · <code>kakao.maps.load</code> 콜백 안에서 지도를 만들도록 해 로딩 시점을 맞췄습니다.<br><b>결과</b> · 상세 화면에서 판매자 주소의 지도가 정상적으로 표시됩니다.</p></article>
+    </div>
+
+
+    <button type="button" class="demo-card d-mart" data-video="videos/junggomoa.mp4" data-title="중고모아 시연" aria-label="중고모아 시연 영상 보기">
+      <span class="dc-thumb"><img src="videos/junggomoa.jpg" alt="" loading="lazy"><span class="dc-play" aria-hidden="true">▶</span></span>
+      <span class="dc-text"><b>중고모아 시연</b><small>시연 영상 · 1:31</small><span>판매자 로그인 → 상품 등록(이미지 업로드) → 구매자의 찜하기·거래 요청 → 판매자 알림에서 수락 → 거래 완료(트랜잭션) → 관리자 통계까지 한 번에 보여 줍니다.</span></span>
+    </button>
+    <div class="receipt-row">
+      <div class="receipt" aria-label="내가 맡은 일">
+        <p class="r-head">영 수 증<br><small>중고모아 · 담당: 이동희</small></p>
+        <ul>
+          <li><span>프론트·백엔드 전반 개발</span><b>✔</b></li>
+          <li><span>관리자 페이지 (회원·상품·통계)</span><b>✔</b></li>
+          <li><span>회원 경고·정지 관리</span><b>✔</b></li>
+          <li><span>카카오·네이버 로그인 연동</span><b>✔</b></li>
+          <li><span>카카오 지도 · 우편번호 API</span><b>✔</b></li>
+          <li><span>전체 코드 작업 참여</span><b>✔</b></li>
+        </ul>
+        <p class="r-total"><span>테이블</span><b>10개</b></p>
+        <p class="r-total"><span>외래키</span><b>9개</b></p>
+        <p class="r-foot">감사합니다 · 또 오세요</p>
+      </div>
+      <div class="shelf">
+        <h3 class="shelf-title">진열된 화면</h3>
+        <div class="gallery" data-gallery>
+          <figure><img src="img/jsp-main.jpg" alt="중고모아 메인 화면" loading="lazy"><figcaption>메인 · 검색과 추천 상품</figcaption></figure>
+          <figure><img src="img/jsp-detail.jpg" alt="상품 상세와 거래 희망 장소 지도" loading="lazy"><figcaption>상품 상세 · 거래 희망 장소 지도</figcaption></figure>
+          <figure><img src="img/jsp-register.jpg" alt="상품 등록 화면" loading="lazy"><figcaption>상품 등록</figcaption></figure>
+          <figure><img src="img/jsp-admin.jpg" alt="관리자 통계 대시보드" loading="lazy"><figcaption>관리자 통계 (직접 개발)</figcaption></figure>
+        </div>
+        <p class="note">판매자 이름과 연락처는 가렸습니다.</p>
+      </div>
+    </div>
+
+    <h3 class="blueprint-title">설계 문서 <small>마우스를 올리면 크게 · 누르면 설명</small></h3>
+    <div class="blueprints">
+      <figure class="doc" data-doc="jsp-uc" tabindex="0" role="button" aria-label="설명 보기"><img src="diagrams/jsp-usecase.png" alt="중고모아 유스케이스 다이어그램" loading="lazy"><figcaption>유스케이스 (UML 2.5)</figcaption></figure>
+      <figure class="doc" data-doc="jsp-arch" tabindex="0" role="button" aria-label="설명 보기"><img src="diagrams/jsp-architecture.png" alt="중고모아 시스템 아키텍처" loading="lazy"><figcaption>시스템 아키텍처 (MVC Model 2)</figcaption></figure>
+      <figure class="doc" data-doc="jsp-erd" tabindex="0" role="button" aria-label="설명 보기"><img src="diagrams/jsp-erd.png" alt="중고모아 ERD" loading="lazy"><figcaption>ERD (IE 표기법 · 전체 테이블)</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section id="hill" class="hill">
+  <div class="wrap">
+    <div class="hill-head">
+      <div class="roadsign"><span class="rs-top">PROJECT 02</span><h2>FlatMap</h2><span class="rs-sub">성남시 안전 보행 내비게이션</span></div>
+      <div class="hill-intro">
+        <p>성남시 보행 경로 후보 4종을 <b>야간 안전시설 · 경사 · 날씨</b>로 점수화해 비교하고, 경로 주변 붕괴위험 급경사지를 경고·우회하는 서비스입니다. 두 프로젝트(FlatMap, SafetyRoad)를 하나로 통합한 V2에서 백엔드 전반과 외부 API 연동을 맡았습니다.</p>
+        <ul class="chips"><li>2026.01 – 2026.04</li><li>팀 프로젝트 · 백엔드 전반</li><li class="award">🏅 2026 춘계학술대회 우수발표논문상</li><li>Spring Boot 3.2 · PostGIS</li></ul>
+      </div>
+    </div>
+
+    <div class="award-card">
+      <b>2026 한국인공지능융합기술학회 춘계학술대회 우수발표논문상</b>
+      <span>「지적·기상 데이터와 검색증강생성을 활용한 성남시 안전 보행 경로 안내 플랫폼 설계 및 구현」</span>
+    </div>
+    <div class="milestones">
+      <div class="ms"><b>469</b><span>백엔드 테스트</span></div>
+      <div class="ms"><b>15,027</b><span>통합한 안전시설</span></div>
+      <div class="ms"><b>416,017</b><span>경사 격자 칸 (30m DEM)</span></div>
+      <div class="ms"><b>1,734</b><span>시설 밀도 격자 (300m)</span></div>
+    </div>
+
+
+    <button type="button" class="demo-card d-hill" data-video="videos/flatmap.mp4" data-title="FlatMap 시연" aria-label="FlatMap 시연 영상 보기">
+      <span class="dc-thumb"><img src="videos/flatmap.jpg" alt="" loading="lazy"><span class="dc-play" aria-hidden="true">▶</span></span>
+      <span class="dc-text"><b>FlatMap 시연</b><small>시연 영상 · 1:04</small><span>장소 검색 → 후보 경로 4종 점수 비교 → 점수 내역 → 급경사지 경고와 우회 요청 → 시설 레이어·밀도 격자 순서입니다.</span></span>
+    </button>
+    <h3 class="sub-h">경로 점수는 세 개의 표지판으로</h3>
+    <div class="signs">
+      <article class="gsign"><span class="g-axis">A</span><h4>야간 시설 노출</h4><p>경로 50m 안 CCTV·보안등, 300m 안 경찰시설을 가중해 경로 길이로 나눈 밀도. PostGIS <code>ST_DWithin</code>(미터)으로 경로당 SQL 한 번에 집계합니다.</p></article>
+      <article class="gsign"><span class="g-axis">B</span><h4>보행난이도</h4><p>Copernicus 30m DEM에서 미리 계산해 둔 경사 격자를 경로를 따라 읽어 양호·주의·위험 구간 비율을 냅니다. 보행약자는 더 엄격한 기준을 씁니다.</p></article>
+      <article class="gsign"><span class="g-axis">C</span><h4>날씨 보정</h4><p>기상청 초단기예보(눈·비·영하·강풍)로 보정하고, 날씨를 못 받으면 이 축을 빼고 계산합니다.</p></article>
+    </div>
+
+    <h3 class="sub-h">⚠ 미끄럼 주의 구간 — 실패에 강한 수집기</h3>
+    <div class="caution">
+      <div class="diamond" aria-hidden="true"><span>!</span></div>
+      <div>
+        <p>경기데이터드림이 개발 PC의 IP를 차단하자, 기존 수집기가 <b>차단 페이지를 "성공"으로 처리하고 부분 결과로 기존 데이터를 덮어쓰는</b> 문제가 드러났습니다. 이렇게 고쳤습니다.</p>
+        <ul>
+          <li>차단 응답을 감지하면 해당 호스트 호출을 60분간 멈추는 HostGuard</li>
+          <li>호출 사이 500ms 간격과 직렬화로 동시 호출 방지</li>
+          <li>실패·차단·결과 코드 오류면 수집 전체를 중단하고 <b>DB는 그대로 유지</b>, 응답은 503</li>
+          <li>방어 코드를 하나씩 지워 테스트가 실제로 실패하는지 확인(변이 검증)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h3 class="sub-h">통합 스키마와 데이터 이관</h3>
+        <p>FlatMap(위경도 2열 + JPA)과 SafetyRoad(geometry + JdbcTemplate)의 서로 다른 시설 테이블을 <code>safety_facility</code> 하나로 합쳤습니다. 자연키 <code>UNIQUE(facility_type, location)</code>로 중복 적재를 막고, 깨진 인코딩·소방서 혼입 같은 원천 데이터 문제를 정제 규칙으로 걸렀습니다.</p>
+        <ul class="list">
+          <li>GIST 공간 인덱스로 위치 검색</li>
+          <li>테스트 DB 이름이 <code>_test</code>로 끝나지 않으면 실행 거부</li>
+          <li>prod 프로필은 개발용 기본값이 남아 있으면 기동 거부</li>
+          <li>CSV 적재는 전체 검증 후 한 트랜잭션으로 교체(멱등)</li>
+        </ul>
+      </div>
+      <div class="gallery" data-gallery>
+        <figure><img src="img/fm-routes.jpg" alt="후보 경로 비교와 점수 내역" loading="lazy"><figcaption>후보 경로 4종 비교 · 점수 내역</figcaption></figure>
+        <figure><img src="img/fm-detour.jpg" alt="급경사지 경고와 우회 경로 요청" loading="lazy"><figcaption>급경사지 경고(주황) · 우회 요청</figcaption></figure>
+        <figure><img src="img/fm-layers.jpg" alt="시설 레이어와 밀도 격자" loading="lazy"><figcaption>CCTV·보안등 레이어 · 밀도 격자</figcaption></figure>
+        <figure><img src="img/fm-home.jpg" alt="FlatMap 홈 화면" loading="lazy"><figcaption>홈 화면</figcaption></figure>
+      </div>
+    </div>
+
+    <h3 class="blueprint-title on-hill">설계 문서 <small>마우스를 올리면 크게 · 누르면 설명</small></h3>
+    <div class="blueprints">
+      <figure class="doc" data-doc="fm-uc" tabindex="0" role="button" aria-label="설명 보기"><img src="diagrams/flatmap-usecase.png" alt="FlatMap 유스케이스 다이어그램" loading="lazy"><figcaption>유스케이스 (UML 2.5)</figcaption></figure>
+      <figure class="doc" data-doc="fm-arch" tabindex="0" role="button" aria-label="설명 보기"><img src="diagrams/flatmap-architecture.png" alt="FlatMap 시스템 아키텍처" loading="lazy"><figcaption>시스템 아키텍처 (계층 구조)</figcaption></figure>
+      <figure class="doc" data-doc="fm-erd" tabindex="0" role="button" aria-label="설명 보기"><img src="diagrams/flatmap-erd.png" alt="FlatMap ERD" loading="lazy"><figcaption>ERD (IE 표기법 · 전체 테이블)</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section id="agency" class="agency">
+  <div class="wrap">
+    <div class="counter">
+      <p class="store-no blue">PROJECT 03</p>
+      <h2 class="agency-sign">TriPlanner</h2>
+      <p class="counter-desc">"이번 주 금요일부터 부산 2박 3일, 친구랑 맛집 위주로" 한 줄이면, 공공데이터를 근거로 날씨·미세먼지·휴무일·동선까지 계산한 일정표를 발권합니다. RAG 챗봇 서버와 챗봇 연동 백엔드를 맡았고, 2026 한국인공지능융합기술학회 추계학술대회에서 발표했습니다.</p>
+      <ul class="chips blue"><li>2026.09 – 2026.12</li><li>캡스톤 · 3인 팀</li><li>Spring Boot 4.1 · FastAPI · MariaDB VECTOR · AWS</li></ul>
+    </div>
+
+    <div class="pass">
+      <div class="pass-main">
+        <div class="pass-route"><div><small>FROM</small><b>자연어 요청</b></div><span class="plane">✈</span><div><small>TO</small><b>검증된 일정</b></div></div>
+        <div class="pass-grid">
+          <div><small>장소 벡터 DB</small><b>47,703곳</b></div>
+          <div><small>검색 정확도 P@5</small><b>0.38 → 0.91</b></div>
+          <div><small>지어낸 장소</small><b>0% (20건)</b></div>
+          <div><small>발표</small><b>학술대회 1건</b></div>
+        </div>
+      </div>
+      <div class="pass-stub"><small>BOARDING</small><b>RAG</b><small>GATE · 8000</small></div>
+    </div>
+
+
+    <button type="button" class="demo-card d-agency" data-video="videos/triplanner.mp4" data-title="TriPlanner 시연" aria-label="TriPlanner 시연 영상 보기">
+      <span class="dc-thumb"><img src="videos/triplanner.jpg" alt="" loading="lazy"><span class="dc-play" aria-hidden="true">▶</span></span>
+      <span class="dc-text"><b>TriPlanner 시연</b><small>시연 영상 · 0:56</small><span>챗봇 요청 → 일정 생성(대기 구간은 빠르게 재생) → 내 여행 저장 → 지도 동선 → 출발 전 체크리스트 → 실시간 알림 순서입니다.</span></span>
+    </button>
+    <h3 class="sub-h">여정표 — 요청 하나가 일정이 되기까지</h3>
+    <ol class="itinerary">
+      <li><span class="time">01</span><div><h4>규칙 파서로 조건 추출</h4><p>지역·출발일·기간은 규칙으로 뽑고 "낼·담주·금욜·12월 초" 같은 구어체 날짜를 표준화합니다. 동행·취향만 LLM이 파악합니다.</p></div></li>
+      <li><span class="time">02</span><div><h4>공공 API 병렬 호출</h4><p>TourAPI · 기상청 단기예보 · 에어코리아 · 네이버 뉴스를 요청 시점에 동시에 조회합니다. 같은 조건이면 결과를 재사용합니다.</p></div></li>
+      <li><span class="time">03</span><div><h4>하이브리드 후보 검색</h4><p>MariaDB <code>VECTOR(384)</code>에 저장한 전국 장소를 키워드 + 벡터로 검색하고, 조사 처리("한옥마을에", "국밥집")를 더했습니다. 질문 30개 평가에서 상위 5곳 정확도(P@5)가 <b>0.38(벡터만) → 0.91</b>로 올랐습니다.</p></div></li>
+      <li><span class="time">04</span><div><h4>LLM은 후보 ID 안에서만 배치</h4><p>없는 장소를 지어내지 못하게 LLM은 검색된 후보 ID로만 일정을 고르고, 날씨 판단·시간 계산은 코드가 맡습니다. 일정 20건 평가에서 <b>지어낸 장소 0%</b>였습니다.</p></div></li>
+      <li><span class="time">05</span><div><h4>동선 최적화와 휴무일 보정</h4><p>하루 최단 순서와 날짜 간 맞바꾸기로 동선을 줄이고, 영업시간·휴무일에 걸리면 다른 날로 옮긴 뒤 안내합니다. 일정 20건 평가에서 <b>휴무일 방문 0곳</b>이었습니다.</p></div></li>
+      <li><span class="time">06</span><div><h4>Spring Boot로 저장·알림</h4><p>생성된 일정을 백엔드 API로 '내 여행'에 저장하고, 진행 상황 조회 API와 출발 3일 전 날씨·대기질·특보 알림으로 이어집니다.</p></div></li>
+    </ol>
+
+    <h3 class="sub-h">여행 일지 — 문제와 해결</h3>
+    <div class="log">
+      <article><h4>엉뚱한 장소 추천</h4><p>벡터 검색만 쓰면 "대구 국밥 맛집"처럼 지역·음식 이름이 중요한 질문에서 상위 5곳이 모두 빗나갔습니다. 키워드 점수를 섞고 질문 30개 평가 스크립트로 비교해 <b>P@5 0.38 → 0.91, Hit@5 0.53 → 1.00</b>.</p></article>
+      <article><h4>벡터 저장소 이원화</h4><p>ChromaDB와 MariaDB로 나뉜 저장소를 MariaDB <code>VECTOR</code> 하나로 이전하고, DB가 꺼져도 TourAPI로 동작하게 했습니다.</p></article>
+      <article><h4>DB 엔진 차이</h4><p>RDS가 MariaDB를 지원하지 않아 벡터 열을 <code>varbinary</code>로 바꾼 MySQL 덤프 생성 스크립트를 만들었습니다.</p></article>
+    </div>
+
+    <div class="gallery wide" data-gallery>
+      <figure><img src="img/tp-chatbot.jpg" alt="AI 여행 챗봇 일정 생성" loading="lazy"><figcaption>AI 챗봇 일정 생성</figcaption></figure>
+      <figure><img src="img/tp-schedule.jpg" alt="일정과 네이버 지도 동선" loading="lazy"><figcaption>일정 · 지도 동선</figcaption></figure>
+      <figure><img src="img/tp-alerts.jpg" alt="실시간 여행 알림" loading="lazy"><figcaption>실시간 여행 알림</figcaption></figure>
+      <figure><img src="img/tp-checklist.jpg" alt="출발 전 체크리스트" loading="lazy"><figcaption>출발 전 체크리스트</figcaption></figure>
+      <figure><img src="img/tp-home.jpg" alt="TriPlanner 홈" loading="lazy"><figcaption>홈</figcaption></figure>
+      <figure><img src="img/tp-festivals.jpg" alt="축제 달력" loading="lazy"><figcaption>축제 달력</figcaption></figure>
+    </div>
+
+    <h3 class="blueprint-title on-agency">설계 문서 <small>마우스를 올리면 크게 · 누르면 설명</small></h3>
+    <div class="blueprints">
+      <figure class="doc" data-doc="tp-uc" tabindex="0" role="button" aria-label="설명 보기"><img src="diagrams/triplanner-usecase.png" alt="TriPlanner 유스케이스 다이어그램" loading="lazy"><figcaption>유스케이스 (UML 2.5)</figcaption></figure>
+      <figure class="doc" data-doc="tp-arch" tabindex="0" role="button" aria-label="설명 보기"><img src="diagrams/triplanner-architecture.png" alt="TriPlanner 시스템 아키텍처" loading="lazy"><figcaption>시스템 아키텍처 (계층 구조)</figcaption></figure>
+      <figure class="doc" data-doc="tp-erd" tabindex="0" role="button" aria-label="설명 보기"><img src="diagrams/triplanner-erd.png" alt="TriPlanner ERD" loading="lazy"><figcaption>ERD (IE 표기법 · 전체 테이블)</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section id="infra" class="infra wrap">
+  <h2 class="sec-title">도시를 받치는 기반시설</h2>
+  <p class="sec-lede">눈에 보이는 건물(화면) 아래에는 도로·상하수도·전력망 같은 기반시설이 있습니다. 제가 주로 맡아 온 곳은 그 아래쪽입니다.</p>
+  <div class="infra-grid">
+    <article><h3>API 서버</h3><p>Spring Boot 4.1 / 3.2, Java 25 / 17, Servlet·JSP MVC, REST 설계와 계층 분리(Controller · Service · Repository)</p></article>
+    <article><h3>데이터베이스</h3><p>MariaDB(VECTOR), MySQL(RDS), PostgreSQL + PostGIS, JDBC 트랜잭션, 복합키 설계</p></article>
+    <article><h3>인증·보안</h3><p>Spring Security + JWT, 관리자 API 키 필터, 운영 설정 검증(기본값이 남으면 기동 거부)</p></article>
+    <article><h3>외부 연동</h3><p>TourAPI · 기상청 · 에어코리아 · T Map · 네이버 · 카카오 · 공공데이터포털 · 경기데이터드림 연동과 장애 대비</p></article>
+    <article><h3>AI · 검색</h3><p>Python FastAPI RAG 서버, 키워드 + 벡터 하이브리드 검색, ONNX 임베딩, Ollama · Bedrock LLM 연동</p></article>
+    <article><h3>인프라·품질</h3><p>Docker Compose · Nginx · AWS EC2/RDS 배포(TriPlanner), 실제 DB 통합 테스트(FlatMap), 평가 스크립트(TriPlanner)</p></article>
+  </div>
+</section>
+<section id="career" class="career-page wrap">
+  <h2 class="sec-title">경력</h2>
+  <div class="cv-web">
+    <figure class="cv-me"><img src="img/profile.jpg" alt="이동희 사진" width="413" height="531"><figcaption><b>이동희</b><span>LEE DONG HEE · Backend Developer</span></figcaption></figure>
+    <div class="cv-grid">
+      <article class="cv-card"><h3>EDUCATION</h3><ul>
+        <li><time>2027.02</time><span>신구대학교 컴퓨터소프트웨어과 졸업예정 <em>학점 3.89</em></span></li>
+        <li><time>2022.02</time><span>성일고등학교 졸업</span></li></ul></article>
+      <article class="cv-card"><h3>ACTIVITIES</h3><ul>
+        <li><time>2026.11</time><span>2026 한국인공지능융합기술학회 추계학술대회 논문 발표 (TriPlanner)</span></li>
+        <li><time>2026.05</time><span>신구대학교 교내 취업 동아리 '디벨롭랩' 활동</span></li></ul></article>
+      <article class="cv-card cv-award"><h3>AWARDS</h3><ul>
+        <li><time>2026.05</time><span>한국인공지능융합기술학회 2026 춘계학술대회 <b>우수발표논문상</b> (FlatMap)</span></li></ul></article>
+      <article class="cv-card"><h3>LICENSE</h3><ul>
+        <li><time>2026.09</time><span>AWS Certified AI Practitioner</span></li>
+        <li><time>2025.11</time><span>리눅스마스터 2급 필기 합격</span></li>
+        <li><time>2022.08</time><span>1종 보통 운전면허</span></li></ul></article>
+      <article class="cv-card"><h3>CAREER</h3><ul>
+        <li><time>2022.01 ~ 2023.08</time><span>CU 편의점 아르바이트</span></li></ul></article>
+      <article class="cv-card"><h3>CHANNEL</h3><ul class="cv-links">
+        <li><time>Email</time><span>ldonghee.dev@gmail.com</span></li>
+        <li><time>GitHub</time><a href="https://github.com/ldongheedev">github.com/ldongheedev</a></li>
+        <li><time>LinkedIn</time><a href="https://www.linkedin.com/in/ldongheedev/">linkedin.com/in/ldongheedev</a></li>
+        <li><time>Portfolio</time><a href="https://ldongheedev.github.io/">ldongheedev.github.io</a></li></ul></article>
+    </div>
+  </div>
+</section>
+<footer class="end">
+  <div class="wrap end-inner">
+    <div>
+      <h2>끝까지 봐 주셔서 감사합니다</h2>
+      <p>중고모아에서 MVC와 트랜잭션을, FlatMap에서 공간 데이터와 실패에 강한 수집기를, TriPlanner에서 RAG와 배포를 익혔습니다. 다음 길은 함께 만들고 싶습니다.</p>
+    </div>
+    <ul class="links">
+      <li><a href="https://github.com/ldongheedev">내 GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/ldongheedev/">LinkedIn</a></li>
+    </ul>
+  </div>
+  <p class="copy">© 2026 이동희 · 화면 캡처는 로컬 실행 환경과 팀 발표 자료에서 가져왔습니다.</p>
+</footer>
+<dialog id="viewer" aria-label="이미지 크게 보기"><button class="close" aria-label="닫기">×</button><img alt=""><p></p></dialog><dialog id="doc-dialog" aria-labelledby="doc-title">
+  <div class="doc-wrap">
+    <header><div><small id="doc-kind"></small><h2 id="doc-title"></h2></div><button class="close" type="button" aria-label="닫기">×</button></header>
+    <div class="doc-body"><figure><img id="doc-img" alt=""></figure><div id="doc-text"></div></div>
+  </div>
+</dialog><dialog id="video-dialog" aria-label="시연 영상"><div class="vd-head"><b id="vd-title"></b><button class="close" type="button" aria-label="닫기">×</button></div><video id="vd-video" controls playsinline></video></dialog>
+<script src="assets/main.js"></script>
+</body>
+</html>

@@ -357,11 +357,25 @@ body.sub .mart .pager,body.sub .pager{background:transparent}
 #doc-dialog .doc-body figure{position:relative}
 #doc-full{position:absolute;right:10px;bottom:10px;white-space:nowrap;font-size:13px;font-weight:700;color:#a35a3c;text-decoration:none;padding:6px 12px;border:1.5px solid #e3cdb8;border-radius:999px;background:rgba(255,255,255,.95);box-shadow:0 2px 8px rgba(0,0,0,.08)}
 #doc-full:hover{background:#fbf1e6}
-#slide-fab{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;background:#c9553d;color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:11px 16px 11px 40px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
-#slide-fab::before{content:"";position:absolute;left:15px;top:50%;width:16px;height:12px;margin-top:-6px;border:2px solid #fff;border-radius:3px;box-sizing:border-box}
-.slide-pick{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:14px;font-weight:700;color:#5b4a3a}
-.slide-pick span{margin-right:2px}
-.slide-pick a{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border:1.5px solid #d8cfbc;border-radius:999px;background:#fffcf5;color:#2b2724;text-decoration:none}
-.slide-pick a:hover{border-color:#c9553d;color:#c9553d}
-.slide-pick i{display:inline-block;border:2px solid currentColor;border-radius:2px}
-.slide-pick .ico-h{width:16px;height:10px}.slide-pick .ico-v{width:10px;height:14px}
+/* 폰을 가로로 돌렸을 때(높이가 낮은 화면): 메뉴는 따라오지 않게, 설계 문서 창은 그림과 설명을 나란히 */
+@media (orientation:landscape) and (max-height:520px){
+  .topbar{position:static;padding-top:6px;padding-bottom:6px}
+  #doc-dialog{width:96vw;height:94dvh;max-height:94dvh;display:none}
+  #doc-dialog[open]{display:flex}
+  #doc-dialog header{padding:8px 14px 6px}
+  #doc-dialog h2{font-size:17px}
+  #doc-dialog .close{width:34px;height:34px;font-size:19px}
+  .doc-body{flex:1;min-height:0;grid-template-columns:minmax(0,62fr) minmax(0,38fr);gap:12px;padding:10px 14px 12px;overflow:hidden}
+  .doc-body figure{height:100%;display:flex;align-items:center;justify-content:center;padding:6px}
+  .doc-body img{max-height:100%;max-width:100%;width:auto;object-fit:contain}
+  #doc-text{overflow:auto;min-height:0;font-size:14px}
+  .cv-me{position:static}
+}
+/* 폰 한 페이지 */
+body.all section{scroll-margin-top:70px}
+body.all .doc-inline{background:#fffdf8;border:1px solid #e4ddcd;border-radius:10px;padding:12px 14px;margin:-4px 0 18px;font-size:14.5px;line-height:1.6;color:#3a342e}
+body.all .doc-inline h4{margin:0 0 6px;font-size:16px}
+body.all .doc-inline p{margin:0 0 6px}
+body.all .doc-inline ul{margin:0 0 8px;padding-left:18px}
+body.all .doc-inline a{font-weight:700;color:#a35a3c;font-size:14px}
+body.all .city{min-height:calc(100svh - 58px)}
