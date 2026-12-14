@@ -75,7 +75,6 @@
     <div class="log">
       <article><h4>엉뚱한 장소 추천</h4><p>벡터 검색만 쓰면 "대구 국밥 맛집"처럼 지역·음식 이름이 중요한 질문에서 상위 5곳이 모두 빗나갔습니다. 키워드 점수를 섞고 질문 30개 평가 스크립트로 비교해 <b>P@5 0.38 → 0.91, Hit@5 0.53 → 1.00</b>.</p></article>
       <article><h4>벡터 저장소 이원화</h4><p>ChromaDB와 MariaDB로 나뉜 저장소를 MariaDB <code>VECTOR</code> 하나로 이전하고, DB가 꺼져도 TourAPI로 동작하게 했습니다.</p></article>
-      <article><h4>배포 환경에서 LLM 실행 불가</h4><p>LLM 클라이언트를 추상화해 설정값(<code>LLM_PROVIDER</code>) 하나로 로컬 Ollama ↔ LiteLLM 게이트웨이(Bedrock) 전환.</p></article>
       <article><h4>DB 엔진 차이</h4><p>RDS가 MariaDB를 지원하지 않아 벡터 열을 <code>varbinary</code>로 바꾼 MySQL 덤프 생성 스크립트를 만들었습니다.</p></article>
     </div>
 
