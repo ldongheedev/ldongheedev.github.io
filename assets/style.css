@@ -379,3 +379,6 @@ body.all .doc-inline p{margin:0 0 6px}
 body.all .doc-inline ul{margin:0 0 8px;padding-left:18px}
 body.all .doc-inline a{font-weight:700;color:#a35a3c;font-size:14px}
 body.all .city{min-height:calc(100svh - 58px)}
+
+/* 교육 이수는 항목이 많아 두 칸을 가로로 쓴다 */
+.cv-card.cv-wide{grid-column:1/-1}
